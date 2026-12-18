@@ -58,6 +58,9 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
   is reported by blogs only, not confirmed. The 12 testers × 14 days rule applies to new personal accounts.
 - Package name: `io.github.nijinephro.nephrocalc` (regenerated 2026-12-18 with a new key; the earlier .twa package and its key were discarded, never uploaded). Permanent once uploaded to Play.
 - assetlinks.json is published with the upload-key fingerprint 5F:F7:43:...:37:DD. Still to add: Play app-signing SHA-256 after the first upload.
+- 2026-12-18: the owner side-loaded the test APK on an Android phone. It works, with no browser bar and working offline.
+  The Play Console account is Personal, developer name NijiNephro, waiting on Google identity
+  verification, then phone verification. Create app stays locked until both are done.
 - Next: the owner sends the `assetlinks.json` contents from PWABuilder and, after the first upload,
   Play's app-signing SHA-256. Publish both fingerprints at `.well-known/assetlinks.json`.
   Never commit the keystore.
