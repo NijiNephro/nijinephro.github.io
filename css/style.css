@@ -117,6 +117,26 @@ fieldset.segmented legend { font-weight: 600; margin-bottom: 6px; padding: 0; wi
 .result-unit { font-size: 1rem; font-weight: 600; color: var(--muted); }
 .result-stage { font-size: 1.15rem; margin: 8px 0; }
 .note { font-size: 0.95rem; color: var(--muted); margin: 8px 0 0; }
+.note.warn { color: var(--text); }
+
+.section-title { font-size: 1.15rem; margin: 24px 0 4px; }
+.card .section-title { margin-top: 16px; }
+.optional { font-weight: 400; color: var(--muted); font-size: 1rem; }
+.hint { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+
+/* KDIGO risk band: the colour plus words, so it never depends on colour alone */
+.risk-band { border-radius: 10px; padding: 12px 14px; font-weight: 700; display: flex; flex-direction: column; gap: 2px; border: 2px solid rgba(0,0,0,0.15); }
+.risk-band-stage { font-size: 0.9rem; font-weight: 600; }
+.risk-green  { background: var(--risk-green); }
+.risk-yellow { background: var(--risk-yellow); }
+.risk-orange { background: var(--risk-orange); }
+.risk-red    { background: var(--risk-red); }
+
+.kfre-grid { display: flex; gap: 12px; }
+.kfre-grid > div { flex: 1; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+.kfre-value { margin: 0; font-size: 2rem; font-weight: 800; }
+
+.referral { background: var(--risk-red); border-radius: 10px; padding: 12px 14px; font-weight: 700; margin: 12px 0 0; }
 
 .card {
   background: var(--card);

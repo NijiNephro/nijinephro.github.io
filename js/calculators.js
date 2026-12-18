@@ -66,11 +66,98 @@
     };
   }
 
+  /** Convert urine ACR to mg/g, which is what KFRE uses. unit is 'mgmmol' or 'mgg'. */
+  function acrToMgg(value, unit) {
+    if (unit === 'mgg') return value;
+    if (unit === 'mgmmol') return value * FORMULAS.units.acrMggPerMgmmol;
+    throw new Error('Unknown ACR unit: ' + unit);
+  }
+
+  /** KDIGO A stage from ACR, using the published cut-offs for the unit it was entered in. */
+  function kdigoAStage(acr, unit) {
+    var a = FORMULAS.kdigoAStages;
+    var cut = a[unit];
+    if (!cut) throw new Error('Unknown ACR unit: ' + unit);
+    var stage = acr < cut.a2Start ? 'A1' : (acr <= cut.a2End ? 'A2' : 'A3');
+    return { stage: stage, description: a.descriptions[stage] };
+  }
+
+  /** KDIGO risk colour for a G stage and an A stage. */
+  function kdigoRiskColour(gStage, aStage) {
+    var map = FORMULAS.kdigoHeatMap;
+    var colour = map.colours[gStage][aStage];
+    return { colour: colour, label: map.labels[colour] };
+  }
+
+  /**
+   * 4-variable KFRE. Returns { twoYear, fiveYear } as fractions (0.05 means 5%).
+   * region is 'nonNorthAmerican' or 'northAmerican'.
+   */
+  function kfre4(age, sex, egfr, acrMgg, region) {
+    var k = FORMULAS.kfre4;
+    var c = k.coefficients;
+    var m = k.means;
+    var male = sex === 'male' ? 1 : 0;
+
+    var lp = c.ageDiv10 * (age / 10 - m.ageDiv10)
+           + c.male * (male - m.male)
+           + c.egfrDiv5 * (egfr / 5 - m.egfrDiv5)
+           + c.lnAcrMgg * (Math.log(acrMgg) - m.lnAcrMgg);
+
+    var base = k.baselineSurvival[region];
+    if (!base) throw new Error('Unknown KFRE region: ' + region);
+    return {
+      twoYear: 1 - Math.pow(base.twoYear, Math.exp(lp)),
+      fiveYear: 1 - Math.pow(base.fiveYear, Math.exp(lp))
+    };
+  }
+
+  /**
+   * Everything the kidney page needs for its CKD risk result.
+   * egfrResult is what kidneyEgfr() returned. Inputs must already have passed validation.
+   * kfre is null when eGFR is 60 or above (KFRE is only shown below 60).
+   */
+  function kidneyRisk(egfrResult, age, sex, acr, acrUnit, region) {
+    var k = FORMULAS.kfre4;
+    var a = kdigoAStage(acr, acrUnit);
+    var colour = kdigoRiskColour(egfrResult.gStage, a.stage);
+    var acrMgg = acrToMgg(acr, acrUnit);
+
+    var kfre = null;
+    if (egfrResult.egfr < k.showBelowEgfr) {
+      var risk = kfre4(age, sex, egfrResult.egfr, acrMgg, region);
+      kfre = {
+        region: region,
+        twoYear: risk.twoYear,
+        fiveYear: risk.fiveYear,
+        refer: risk.fiveYear > k.referralFiveYearAbove
+      };
+    }
+
+    var references = [FORMULAS.kdigoAStages.reference];
+    if (kfre) references = references.concat(k.references);
+
+    return {
+      acrMgg: acrMgg,
+      aStage: a.stage,
+      aDescription: a.description,
+      colour: colour.colour,
+      colourLabel: colour.label,
+      kfre: kfre,
+      references: references
+    };
+  }
+
   var Calc = {
     creatinineToMgdl: creatinineToMgdl,
     egfrCkdEpi2021: egfrCkdEpi2021,
     kdigoGStage: kdigoGStage,
-    kidneyEgfr: kidneyEgfr
+    kidneyEgfr: kidneyEgfr,
+    acrToMgg: acrToMgg,
+    kdigoAStage: kdigoAStage,
+    kdigoRiskColour: kdigoRiskColour,
+    kfre4: kfre4,
+    kidneyRisk: kidneyRisk
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;

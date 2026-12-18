@@ -25,6 +25,10 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 - International and race-free (decided 2026-12-18). Each lab input has a unit switch with SI
   as the default: creatinine µmol/L (mg/dL option); ACR mg/mmol (mg/g option, from Stage 2).
 - eGFR is rounded to a whole number, and the G stage comes from the rounded number.
+- KFRE uses that same rounded eGFR (owner's defaults, adopted 2026-12-18). ACR ≤ 0 is rejected
+  because KFRE uses ln(ACR). ACR is optional: if it's blank, the page shows eGFR only.
+- A stage uses each unit's own KDIGO cut-offs (3/30 mg/mmol, 30/300 mg/g), not a conversion.
+- KFRE coefficients, means and baseline survivals were confirmed by the owner 2026-12-18.
 - Owner-supplied test cases so far: six CKD-EPI 2021 examples (tests/egfr.test.js). They match
   when creatinine is in mg/dL, or in µmol/L converted exactly (× 88.4).
 - Cockcroft-Gault (when built): actual body weight only, with a note on its limits in obesity.
@@ -38,7 +42,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 |---|-------|--------|
 | 0 | Setup: Git, skeleton, shared UI, validation, test runner | done |
 | 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
-| 2 | ACR, A stage, KDIGO colour, KFRE | next: owner must confirm KFRE values first |
+| 2 | ACR, A stage, KDIGO colour, KFRE | done; owner KFRE examples still to add (test.todo in tests/ckd-risk.test.js) |
 | 3 | PWA (offline) + publish to GitHub Pages | |
 | 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
 

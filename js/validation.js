@@ -83,10 +83,38 @@
     return errors.length ? { ok: false, errors: errors } : { ok: true, values: values };
   }
 
+  /**
+   * Check the optional CKD risk inputs. ACR is optional: if the box is empty we return
+   * { ok: true, values: null } and the page shows the eGFR only.
+   * raw = { acr, acrUnit, region }
+   */
+  function kidneyRiskInputs(raw) {
+    var FORMULAS = (typeof module !== 'undefined' && module.exports)
+      ? require('./formulas.js')
+      : window.FORMULAS;
+
+    var text = raw.acr === null || raw.acr === undefined ? '' : String(raw.acr).trim();
+    if (text === '') return { ok: true, values: null };
+
+    var unit = raw.acrUnit === 'mgg' ? 'mgg' : 'mgmmol';
+    var errors = [];
+    var acr = checkNumber(text, unit === 'mgg' ? FORMULAS.limits.acrMgg : FORMULAS.limits.acrMgmmol);
+    if (!acr.ok) errors.push(acr.message);
+
+    var region = checkChoice(raw.region, {
+      label: 'Region for KFRE', options: ['nonNorthAmerican', 'northAmerican']
+    });
+    if (!region.ok) errors.push(region.message);
+
+    if (errors.length) return { ok: false, errors: errors };
+    return { ok: true, values: { acr: acr.value, acrUnit: unit, region: region.value } };
+  }
+
   var Validate = {
     checkNumber: checkNumber,
     checkChoice: checkChoice,
-    kidneyEgfrInputs: kidneyEgfrInputs
+    kidneyEgfrInputs: kidneyEgfrInputs,
+    kidneyRiskInputs: kidneyRiskInputs
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Validate;

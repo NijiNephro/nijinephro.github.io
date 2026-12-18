@@ -39,6 +39,28 @@
         </div>
       </div>
 
+      <h2 class="section-title">CKD risk <span class="optional">(optional)</span></h2>
+      <p class="hint">Add urine ACR for the KDIGO A stage and risk colour. If eGFR is below 60, the kidney failure risk (KFRE) is also shown.</p>
+
+      <div class="field">
+        <label for="acr">Urine albumin:creatinine ratio (ACR)</label>
+        <div class="input-with-unit">
+          <input type="number" id="acr" inputmode="decimal" step="any" autocomplete="off">
+          <select id="acr-unit" aria-label="ACR unit">
+            <option value="mgmmol" selected>mg/mmol</option>
+            <option value="mgg">mg/g</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="field segmented">
+        <legend>KFRE calibration</legend>
+        <input type="radio" name="region" id="region-non-na" value="nonNorthAmerican" checked>
+        <label for="region-non-na">Outside North America</label>
+        <input type="radio" name="region" id="region-na" value="northAmerican">
+        <label for="region-na">North America</label>
+      </fieldset>
+
       <button type="submit" class="button">Calculate</button>
     </form>
 
@@ -49,6 +71,26 @@
       <p class="result-value"><span id="egfr-value"></span> <span class="result-unit">mL/min/1.73 m²</span></p>
       <p class="result-stage">KDIGO stage <strong id="g-stage"></strong> — <span id="g-description"></span></p>
       <p class="note">Assumes stable kidney function. Not valid in acute kidney injury, when creatinine is changing.</p>
+    </section>
+
+    <section id="risk" class="card result" aria-live="polite" hidden>
+      <p class="result-stage">Albuminuria <strong id="a-stage"></strong> — <span id="a-description"></span></p>
+      <div id="risk-band" class="risk-band">
+        <span class="risk-band-stage"><span id="risk-g"></span> <span id="risk-a"></span></span>
+        <span id="risk-label"></span>
+      </div>
+
+      <div id="kfre" hidden>
+        <h2 class="section-title">Kidney failure risk (KFRE, 4-variable)</h2>
+        <div class="kfre-grid">
+          <div><p class="result-label">2-year</p><p class="kfre-value" id="kfre-2"></p></div>
+          <div><p class="result-label">5-year</p><p class="kfre-value" id="kfre-5"></p></div>
+        </div>
+        <p class="note">Calibration: <span id="kfre-region"></span>. Risk of needing dialysis or a transplant.</p>
+        <p id="referral" class="referral" hidden>5-year kidney failure risk is above 5%. Consider referral to nephrology.</p>
+        <p class="note warn">KFRE is not for patients with acute kidney injury, on dialysis, or with a kidney transplant. Validation in sub-Saharan African populations is limited.</p>
+      </div>
+      <p id="kfre-not-shown" class="note" hidden>KFRE is shown only when eGFR is below 60.</p>
     </section>
   </main>
 
