@@ -56,7 +56,8 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
   the Health apps declaration is required (choose Medical → Clinical Decision Support); a privacy
   policy is required in-app and in the console. The organization-account rule for medical apps
   is reported by blogs only, not confirmed. The 12 testers × 14 days rule applies to new personal accounts.
-- Suggested package name: `io.github.nijinephro.nephrocalc` (permanent once uploaded).
+- Package name: `io.github.nijinephro.twa` (PWABuilder default, used in the first package; permanent once uploaded to Play).
+- assetlinks.json is published with the upload-key fingerprint 53:09:F7:...:07:6A. Still to add: Play app-signing SHA-256 after the first upload.
 - Next: the owner sends the `assetlinks.json` contents from PWABuilder and, after the first upload,
   Play's app-signing SHA-256. Publish both fingerprints at `.well-known/assetlinks.json`.
   Never commit the keystore.

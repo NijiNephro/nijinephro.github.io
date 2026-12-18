@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.nijinephro.twa",
+      "sha256_cert_fingerprints": [
+        "53:09:F7:2E:95:54:8B:E4:7B:CC:CC:ED:08:23:18:A2:82:34:3A:D0:67:4D:66:E5:A8:B1:F7:1F:9D:F9:07:6A"
+      ]
+    }
+  }
+]
