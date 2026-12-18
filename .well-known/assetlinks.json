@@ -3,9 +3,9 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.nijinephro.twa",
+      "package_name": "io.github.nijinephro.nephrocalc",
       "sha256_cert_fingerprints": [
-        "53:09:F7:2E:95:54:8B:E4:7B:CC:CC:ED:08:23:18:A2:82:34:3A:D0:67:4D:66:E5:A8:B1:F7:1F:9D:F9:07:6A"
+        "5F:F7:43:04:B4:67:BD:C9:F5:A2:C3:EF:05:0F:E4:83:35:D9:B8:27:4B:A1:5D:9A:BC:8A:15:8E:F8:9E:37:DD"
       ]
     }
   }

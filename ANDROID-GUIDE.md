@@ -21,14 +21,14 @@ Sign up at https://play.google.com/console. Use a contact email you're happy to 
 
 ## 2. Choose the package name (once, permanently)
 
-Chosen (PWABuilder default): **`io.github.nijinephro.twa`**
+Chosen: **`io.github.nijinephro.nephrocalc`**
 (It's the reverse of the web address you control. It can never be changed after the first upload.)
 
 ## 3. Generate the app with PWABuilder
 
 1. Go to https://www.pwabuilder.com, enter `https://nijinephro.github.io` and click **Start**.
 2. Click **Package for stores → Android → Generate package**, then open **All settings / Options**:
-   - Package ID: `io.github.nijinephro.twa`
+   - Package ID: `io.github.nijinephro.nephrocalc`
    - App name: `NijiNephroCalc`. Launcher name: `NijiNephro`
    - App version: `1.0.0`. Version code: `1`
    - Display mode: **Standalone**. Leave notification/location delegation and Play Billing **off**.
