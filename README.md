@@ -8,7 +8,10 @@ All calculations run in your browser. No patient data is stored or sent anywhere
 
 ## Open the app
 
-Double-click `index.html`. It opens in your web browser.
+**Online:** https://nijinephro.github.io. Open it once while online and it keeps working offline.
+On Android, use Chrome's menu → *Add to Home screen* to install it like an app.
+
+**On this computer:** double-click `index.html`. It opens in your web browser.
 
 ## Run the tests
 

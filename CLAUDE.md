@@ -43,7 +43,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 | 0 | Setup: Git, skeleton, shared UI, validation, test runner | done |
 | 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
 | 2 | ACR, A stage, KDIGO colour, KFRE | done; 3 owner KFRE examples (both calibrations) match |
-| 3 | PWA (offline) + publish to GitHub Pages | offline done and verified; GitHub publishing waits on the owner |
+| 3 | PWA (offline) + publish to GitHub Pages | done 2026-12-18; live and offline verified |
 | 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
 
 After each stage: run the tests, tell the owner how to open the page, explain in plain
@@ -83,16 +83,22 @@ English, and commit with a clear message. Build one stage at a time and wait for
   `CACHE_VERSION` on each release. Icons are made by `tools/make-icons.ps1` (System.Drawing).
 - The Claude desktop browser pane blocks service workers. To test offline, use headless Edge
   over DevTools (remote-debugging-port), loading the site and then stopping the local server.
-- The GitHub CLI (gh) is not installed. Plan: the owner creates the repo on github.com, then
-  `git push` (Git Credential Manager opens the sign-in in the browser).
-- Git identity is repo-local and a placeholder ("Clinical Calculators"). Before pushing to
-  GitHub in Stage 3, switch it to the owner's GitHub noreply address, with their consent.
+- **Live site: https://nijinephro.github.io**. Repo: github.com/NijiNephro/nijinephro.github.io
+  (public, owned by the GitHub *organization* NijiNephro; branch `main`, served from root).
+  It's an org root site, so `/.well-known/assetlinks.json` can be served for the Android TWA.
+  To publish an update: commit, bump CACHE_VERSION in sw.js if app files changed, then `git push`.
+  Pages takes about a minute to update.
+- The GitHub CLI (gh) is not installed. Git Credential Manager holds the sign-in. The browser
+  sign-in got stuck the first time; device-code mode worked
+  (`GCM_GITHUB_AUTHMODES=device git push`). The owner enters the code at github.com/login/device.
+- Git author: "NijiNephro" with a placeholder email (repo-local). The first four commits show
+  "Clinical Calculators". This keeps the owner's personal name and email out of the public history.
 
 ## Notes for later stages
 
 - Android TWA needs `/.well-known/assetlinks.json` at the domain root. A GitHub project site
   (`user.github.io/repo/`) can't serve that. Use a `user.github.io` repo or a custom domain.
-  Decide this in Stage 3.
+  Decided: the org root site nijinephro.github.io can serve it.
 - With Play App Signing, assetlinks.json needs Google's app-signing SHA-256 fingerprint,
   copied from the Play Console, as well as the upload key's.
 - New personal Play developer accounts usually need a closed test (≥12 testers for 14 days)
