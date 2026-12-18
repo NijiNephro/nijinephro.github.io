@@ -1,0 +1,7 @@
+# Android signing keys and build outputs must NEVER be published (this repository is public).
+*.keystore
+*.jks
+signing-key-info.txt
+*.aab
+*.apk
+*.zip

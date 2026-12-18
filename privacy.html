@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; privacy — NijiNephroCalc</title>
+  <meta name="theme-color" content="#0b5cad">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="index.html">&larr; All calculators</a>
+    <h1>About &amp; privacy</h1>
+    <p class="tagline">NijiNephroCalc · Privacy policy effective 18 December 2026</p>
+  </header>
+
+  <main class="prose">
+    <section class="card">
+      <h2>What this app is</h2>
+      <p>NijiNephroCalc is a free set of bedside calculators for healthcare professionals:
+        eGFR (CKD-EPI 2021, race-free), KDIGO CKD stage and risk category, and the
+        4-variable Kidney Failure Risk Equation (KFRE). Each result shows its published source.</p>
+      <p><strong>NijiNephroCalc is not a medical device and does not diagnose, treat, cure, or prevent any medical condition.</strong>
+        It is intended for use by healthcare professionals and does not replace clinical judgement.
+        Patients should consult a doctor or other qualified healthcare professional for medical advice, diagnosis or treatment.</p>
+    </section>
+
+    <section class="card">
+      <h2>Privacy policy</h2>
+      <p><strong>We do not collect, store or share any personal or health data.</strong></p>
+      <ul>
+        <li>All calculations run on your own device. Values you type are not saved and are never sent anywhere.</li>
+        <li>There are no accounts, no sign-in, no advertising, no analytics and no tracking.</li>
+        <li>The app does not use cookies and does not request any device permissions (such as location, camera or contacts).</li>
+        <li>To work offline, your device saves a copy of the app's own files (pages, styles, scripts and icons). This copy contains no information you typed.</li>
+        <li>The website is hosted on GitHub Pages. As with any website, GitHub may record technical information such as your IP address when the app's files are downloaded, under
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. We do not receive or use this information.</li>
+        <li>If you install the Android app from Google Play, Google's own terms and privacy policy apply to the download.</li>
+      </ul>
+      <p>This app is not directed at children.</p>
+      <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+    </section>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <p>Questions, corrections or feedback: <a href="https://github.com/NijiNephro">github.com/NijiNephro</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <script src="js/ui.js"></script>
+  <script src="js/register-sw.js"></script>
+  <script>UI.renderFooter(document.getElementById('footer'));</script>
+</body>
+</html>

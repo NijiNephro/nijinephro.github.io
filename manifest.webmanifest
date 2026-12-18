@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "NijiNephroCalc",
   "short_name": "NijiNephro",
   "description": "Bedside kidney calculators for doctors: eGFR, KDIGO CKD stage and kidney failure risk (KFRE). Works offline. No patient data is stored or sent.",

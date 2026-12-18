@@ -169,5 +169,10 @@ fieldset.segmented legend { font-weight: 600; margin-bottom: 6px; padding: 0; wi
 }
 
 .site-footer { padding-bottom: 32px; }
+.footer-links { margin: 8px 0 0; }
+.footer-links a, .prose a { color: var(--accent); font-weight: 600; }
+.prose h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.prose ul { padding-left: 20px; }
+.prose li { margin-bottom: 6px; }
 
 [hidden] { display: none !important; }

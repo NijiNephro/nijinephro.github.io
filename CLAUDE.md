@@ -44,7 +44,22 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 | 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
 | 2 | ACR, A stage, KDIGO colour, KFRE | done; 3 owner KFRE examples (both calibrations) match |
 | 3 | PWA (offline) + publish to GitHub Pages | done 2026-12-18; live and offline verified |
-| 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
+| 4 | Android packaging (TWA via PWABuilder) + Play Store | in progress: site prepared, store assets + guides written; owner does account, PWABuilder, Play Console |
+
+### Stage 4 state (2026-12-18)
+- Done: `privacy.html` (About & privacy, linked in every footer via ui.js), `.nojekyll` (so
+  `/.well-known/` is served), manifest `"id"`, sw CACHE_VERSION v2, `.gitignore` for keys/builds,
+  `store-assets/` (4 screenshots 1080×1920 via `tools/screenshots.js`, feature graphic and Play icon
+  via `tools/make-store-graphics.ps1`), `STORE-LISTING.md`, `ANDROID-GUIDE.md`.
+- Google policy (read from Google's help pages 2026-12-18): the store description must contain
+  "not a medical device and does not diagnose, treat, cure, or prevent any medical condition";
+  the Health apps declaration is required (choose Medical → Clinical Decision Support); a privacy
+  policy is required in-app and in the console. The organization-account rule for medical apps
+  is reported by blogs only, not confirmed. The 12 testers × 14 days rule applies to new personal accounts.
+- Suggested package name: `io.github.nijinephro.nephrocalc` (permanent once uploaded).
+- Next: the owner sends the `assetlinks.json` contents from PWABuilder and, after the first upload,
+  Play's app-signing SHA-256. Publish both fingerprints at `.well-known/assetlinks.json`.
+  Never commit the keystore.
 
 After each stage: run the tests, tell the owner how to open the page, explain in plain
 English, and commit with a clear message. Build one stage at a time and wait for approval.

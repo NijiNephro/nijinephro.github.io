@@ -45,6 +45,15 @@
       container.appendChild(refs);
     }
     container.appendChild(make('p', 'disclaimer', DISCLAIMER));
+
+    // Link to the About & privacy page (required in-app for Google Play), on every page but itself.
+    if (!/privacy\.html$/.test(window.location.pathname)) {
+      var p = make('p', 'footer-links');
+      var a = make('a', null, 'About & privacy');
+      a.href = 'privacy.html';
+      p.appendChild(a);
+      container.appendChild(p);
+    }
   }
 
   var UI = {
