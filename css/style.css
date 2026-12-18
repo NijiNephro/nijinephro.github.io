@@ -1,0 +1,123 @@
+/* Clinical Calculators — one shared stylesheet.
+   Mobile first: everything is designed for a small phone screen, then widened a little on larger screens. */
+
+:root {
+  --text: #1a1a1a;
+  --muted: #555;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --border: #d4d7dd;
+  --accent: #0b5cad;
+  --accent-text: #ffffff;
+  --error-bg: #fdecea;
+  --error-text: #8a1c12;
+
+  /* KDIGO risk colours (used from Stage 2). Text stays dark on all of them for readability. */
+  --risk-green: #b7e1b0;
+  --risk-yellow: #fff2a8;
+  --risk-orange: #ffc98a;
+  --risk-red: #f4a3a3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main, .site-header, .site-footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header { padding-top: 20px; }
+.site-header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.tagline { margin: 0 0 20px; color: var(--muted); font-size: 1rem; }
+
+/* ---------- Home menu: large touch-friendly buttons ---------- */
+.menu { display: flex; flex-direction: column; gap: 12px; }
+
+.menu-item {
+  display: block;
+  min-height: 64px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+.menu-item:active { background: #e8f0fa; }
+.menu-title { display: block; font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+.menu-sub { display: block; color: var(--muted); font-size: 0.95rem; }
+.menu-item.is-disabled { border-color: var(--border); opacity: 0.7; }
+.menu-item.is-disabled .menu-title { color: var(--muted); }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+input[type="number"], select {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  font-size: 1.1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+input:focus, select:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+.button {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* ---------- Results, errors, references ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.errors {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+.errors ul { margin: 0; padding-left: 20px; }
+
+.references { font-size: 0.9rem; color: var(--muted); }
+.references h2 { font-size: 1rem; margin: 0 0 6px; color: var(--text); }
+.references ol { margin: 0; padding-left: 20px; }
+
+.disclaimer {
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-left: 4px solid var(--accent);
+  padding: 8px 12px;
+  margin: 16px 0;
+  background: var(--card);
+}
+
+.site-footer { padding-bottom: 32px; }
+
+[hidden] { display: none !important; }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Calculators</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Clinical Calculators</h1>
+    <p class="tagline">Bedside tools for doctors. Works offline. No patient data leaves your phone.</p>
+  </header>
+
+  <main>
+    <nav class="menu" aria-label="Calculators">
+      <!-- Each calculator gets one big button here. Stage 1 turns this one into a real link. -->
+      <span class="menu-item is-disabled" aria-disabled="true">
+        <span class="menu-title">Kidney: eGFR &amp; CKD risk</span>
+        <span class="menu-sub">CKD-EPI 2021 · KDIGO stage · KFRE — coming soon</span>
+      </span>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <script src="js/ui.js"></script>
+  <script>UI.renderFooter(document.getElementById('footer'));</script>
+</body>
+</html>

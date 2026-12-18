@@ -1,0 +1,80 @@
+# Clinical Calculators — project memory
+
+A free, mobile-friendly website of bedside calculators for doctors in Nigeria. It will be
+hosted on GitHub Pages, work offline as a PWA, and later be packaged for Google Play.
+
+The owner is a doctor and a beginner at programming. Explain every step in plain English.
+
+## Current scope (decided 2026-12-18)
+
+- **CKD only for now:** one combined kidney page (`kidney.html`) with
+  1. eGFR: CKD-EPI 2021 creatinine equation (race-free) and KDIGO G stage
+  2. CKD risk: KDIGO A stage from urine ACR, KDIGO risk colour (green/yellow/orange/red),
+     and 4-variable KFRE (Tangri), giving 2- and 5-year risk, shown ONLY when eGFR < 60
+     - North American vs non-North American calibration toggle, default non-North American
+     - ACR mg/mmol → mg/g internally: × 8.84
+     - Referral prompt if 5-year risk > 5%
+     - Note: KFRE is not for AKI, dialysis or transplant patients; validation in
+       sub-Saharan African populations is limited
+- **Deferred (not started):** Cockcroft-Gault CrCl, CURB-65, NEWS2. Ask the owner before starting these.
+- **Separate future app:** Wells score (DVT/PE). Do not build it here.
+
+## Decisions already made
+
+- Creatinine in µmol/L only (no mg/dL switch). ACR in mg/mmol.
+- Cockcroft-Gault (when built): actual body weight only, with a note on its limits in obesity.
+- eGFR and CKD risk share one page, so age, sex and creatinine are entered once.
+- Wells: show both 2-tier and 3-tier PE results (for the future app). NEWS2: SpO₂ Scale 2
+  available as an option, with Scale 1 as the default.
+
+## Stages
+
+| # | Stage | Status |
+|---|-------|--------|
+| 0 | Setup: Git, skeleton, shared UI, validation, test runner | done |
+| 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | next |
+| 2 | ACR, A stage, KDIGO colour, KFRE | |
+| 3 | PWA (offline) + publish to GitHub Pages | |
+| 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
+
+After each stage: run the tests, tell the owner how to open the page, explain in plain
+English, and commit with a clear message. Build one stage at a time and wait for approval.
+
+## Accuracy rules (must follow)
+
+- Every coefficient and threshold lives in `js/formulas.js`, each with a comment giving its
+  published source. No numbers in `calculators.js` or the page code.
+- Never guess a coefficient. Before coding a calculator, list the values and their sources,
+  and have the owner confirm them from the original paper. KFRE values especially.
+- Validate inputs (`js/validation.js`): reject impossible or out-of-range values with clear messages.
+- Tests for every calculator. Use the owner's worked examples. Label any test we derived
+  ourselves (such as stage boundaries) as "derived from published thresholds".
+- Every result shows its source reference and the disclaimer:
+  "For use by healthcare professionals. Does not replace clinical judgement."
+- No patient data is stored or sent. No analytics, no external scripts or fonts.
+
+## Technology and layout
+
+- Plain HTML/CSS/JS. No frameworks, no build step, no npm packages.
+- JS files are plain scripts (not ES modules) so the site opens by double-clicking the
+  HTML file (`file://`). Each file ends with a small block that does `module.exports` under
+  Node (for the tests) or sets a global (`window.FORMULAS`, `window.Calc`, `window.Validate`,
+  `window.UI`) in the browser.
+- `js/formulas.js` holds the constants and sources, `js/calculators.js` the pure maths,
+  `js/validation.js` the input checks, and `js/ui.js` the shared page helpers.
+  `js/pages/*.js` wires each page's form.
+- Tests: `tests/*.test.js` use Node's built-in runner. Run `node --test` from the project
+  folder. Node v26 is installed. Git is also installed.
+- Git identity is repo-local and a placeholder ("Clinical Calculators"). Before pushing to
+  GitHub in Stage 3, switch it to the owner's GitHub noreply address, with their consent.
+
+## Notes for later stages
+
+- Android TWA needs `/.well-known/assetlinks.json` at the domain root. A GitHub project site
+  (`user.github.io/repo/`) can't serve that. Use a `user.github.io` repo or a custom domain.
+  Decide this in Stage 3.
+- With Play App Signing, assetlinks.json needs Google's app-signing SHA-256 fingerprint,
+  copied from the Play Console, as well as the upload key's.
+- New personal Play developer accounts usually need a closed test (≥12 testers for 14 days)
+  before production. Check Google's current health app policy and account-type rules at Stage 4.
+  The owner does the fee payment, key passwords and form submissions themselves.
