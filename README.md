@@ -1,4 +1,4 @@
-# Clinical Calculators
+# NijiNephroCalc
 
 Free bedside calculators for doctors, built for use on a phone and offline.
 

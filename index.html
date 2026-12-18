@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clinical Calculators</title>
+  <title>NijiNephroCalc</title>
+  <meta name="theme-color" content="#0b5cad">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <h1>Clinical Calculators</h1>
+    <h1>NijiNephroCalc</h1>
     <p class="tagline">Bedside tools for doctors. Works offline. No patient data leaves your phone.</p>
   </header>
 
@@ -25,6 +29,7 @@
   <footer class="site-footer" id="footer"></footer>
 
   <script src="js/ui.js"></script>
+  <script src="js/register-sw.js"></script>
   <script>UI.renderFooter(document.getElementById('footer'));</script>
 </body>
 </html>

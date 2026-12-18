@@ -1,4 +1,4 @@
-# Clinical Calculators — project memory
+# NijiNephroCalc — project memory
 
 A free, mobile-friendly website of bedside calculators for doctors, built for international
 use (African and non-African) and race-free. Started for doctors in Nigeria. It will be hosted on
@@ -43,7 +43,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 | 0 | Setup: Git, skeleton, shared UI, validation, test runner | done |
 | 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
 | 2 | ACR, A stage, KDIGO colour, KFRE | done; 3 owner KFRE examples (both calibrations) match |
-| 3 | PWA (offline) + publish to GitHub Pages | |
+| 3 | PWA (offline) + publish to GitHub Pages | offline done and verified; GitHub publishing waits on the owner |
 | 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
 
 After each stage: run the tests, tell the owner how to open the page, explain in plain
@@ -74,6 +74,17 @@ English, and commit with a clear message. Build one stage at a time and wait for
   `js/pages/*.js` wires each page's form.
 - Tests: `tests/*.test.js` use Node's built-in runner. Run `node --test` from the project
   folder. Node v26 is installed. Git is also installed.
+- App name: **NijiNephroCalc** (chosen 2026-12-18). Home-screen short name: NijiNephro.
+  The local folder is still `clinical-calculators`. Owner to check the name is free on
+  GitHub, Google Play and as a domain.
+- Offline (PWA): `manifest.webmanifest`, `sw.js` (network first with a 3-second timeout, then
+  the saved copy), and `js/register-sw.js` (only on https or localhost). Every new app file
+  must be added to `APP_FILES` in sw.js (tests/offline.test.js enforces this). Bump
+  `CACHE_VERSION` on each release. Icons are made by `tools/make-icons.ps1` (System.Drawing).
+- The Claude desktop browser pane blocks service workers. To test offline, use headless Edge
+  over DevTools (remote-debugging-port), loading the site and then stopping the local server.
+- The GitHub CLI (gh) is not installed. Plan: the owner creates the repo on github.com, then
+  `git push` (Git Credential Manager opens the sign-in in the browser).
 - Git identity is repo-local and a placeholder ("Clinical Calculators"). Before pushing to
   GitHub in Stage 3, switch it to the owner's GitHub noreply address, with their consent.
 
