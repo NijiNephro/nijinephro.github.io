@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kidney: eGFR &amp; CKD risk — Clinical Calculators</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="index.html">&larr; All calculators</a>
+    <h1>Kidney: eGFR &amp; CKD risk</h1>
+    <p class="tagline">CKD-EPI 2021 (race-free) with KDIGO G stage. Adults 18 and over.</p>
+  </header>
+
+  <main>
+    <form id="kidney-form" novalidate>
+      <div class="field">
+        <label for="age">Age (years)</label>
+        <input type="number" id="age" inputmode="numeric" min="18" max="120" step="1" autocomplete="off">
+      </div>
+
+      <fieldset class="field segmented">
+        <legend>Sex</legend>
+        <input type="radio" name="sex" id="sex-female" value="female">
+        <label for="sex-female">Female</label>
+        <input type="radio" name="sex" id="sex-male" value="male">
+        <label for="sex-male">Male</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="creatinine">Serum creatinine</label>
+        <div class="input-with-unit">
+          <input type="number" id="creatinine" inputmode="decimal" step="any" autocomplete="off">
+          <select id="creatinine-unit" aria-label="Creatinine unit">
+            <option value="umol" selected>µmol/L</option>
+            <option value="mgdl">mg/dL</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="button">Calculate</button>
+    </form>
+
+    <div id="errors" class="errors" role="alert" hidden></div>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <p class="result-label">eGFR</p>
+      <p class="result-value"><span id="egfr-value"></span> <span class="result-unit">mL/min/1.73 m²</span></p>
+      <p class="result-stage">KDIGO stage <strong id="g-stage"></strong> — <span id="g-description"></span></p>
+      <p class="note">Assumes stable kidney function. Not valid in acute kidney injury, when creatinine is changing.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <script src="js/formulas.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/kidney.js"></script>
+</body>
+</html>

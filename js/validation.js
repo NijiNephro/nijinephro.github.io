@@ -52,7 +52,42 @@
     return { ok: true, value: raw };
   }
 
-  var Validate = { checkNumber: checkNumber, checkChoice: checkChoice };
+  /**
+   * Check all the inputs for the eGFR part of the kidney page.
+   * raw = { age, sex, creatinine, creatinineUnit } as strings from the page.
+   * Returns { ok: true, values: {...numbers...} } or { ok: false, errors: [messages] }.
+   */
+  function kidneyEgfrInputs(raw) {
+    var FORMULAS = (typeof module !== 'undefined' && module.exports)
+      ? require('./formulas.js')
+      : window.FORMULAS;
+    var limits = FORMULAS.limits;
+    var errors = [];
+    var values = {};
+
+    var unit = raw.creatinineUnit === 'mgdl' ? 'mgdl' : 'umol';
+    values.creatinineUnit = unit;
+
+    var checks = [
+      ['age', checkNumber(raw.age, limits.age)],
+      ['sex', checkChoice(raw.sex, { label: 'Sex', options: ['female', 'male'] })],
+      ['creatinine', checkNumber(raw.creatinine,
+        unit === 'mgdl' ? limits.creatinineMgdl : limits.creatinineUmol)]
+    ];
+
+    checks.forEach(function (c) {
+      if (c[1].ok) values[c[0]] = c[1].value;
+      else errors.push(c[1].message);
+    });
+
+    return errors.length ? { ok: false, errors: errors } : { ok: true, values: values };
+  }
+
+  var Validate = {
+    checkNumber: checkNumber,
+    checkChoice: checkChoice,
+    kidneyEgfrInputs: kidneyEgfrInputs
+  };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Validate;
   else window.Validate = Validate;

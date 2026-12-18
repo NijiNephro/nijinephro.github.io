@@ -1,7 +1,8 @@
 # Clinical Calculators — project memory
 
-A free, mobile-friendly website of bedside calculators for doctors in Nigeria. It will be
-hosted on GitHub Pages, work offline as a PWA, and later be packaged for Google Play.
+A free, mobile-friendly website of bedside calculators for doctors, built for international
+use (African and non-African) and race-free. Started for doctors in Nigeria. It will be hosted on
+GitHub Pages, work offline as a PWA, and later be packaged for Google Play.
 
 The owner is a doctor and a beginner at programming. Explain every step in plain English.
 
@@ -21,7 +22,11 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 
 ## Decisions already made
 
-- Creatinine in µmol/L only (no mg/dL switch). ACR in mg/mmol.
+- International and race-free (decided 2026-12-18). Each lab input has a unit switch with SI
+  as the default: creatinine µmol/L (mg/dL option); ACR mg/mmol (mg/g option, from Stage 2).
+- eGFR is rounded to a whole number, and the G stage comes from the rounded number.
+- Owner-supplied test cases so far: six CKD-EPI 2021 examples (tests/egfr.test.js). They match
+  when creatinine is in mg/dL, or in µmol/L converted exactly (× 88.4).
 - Cockcroft-Gault (when built): actual body weight only, with a note on its limits in obesity.
 - eGFR and CKD risk share one page, so age, sex and creatinine are entered once.
 - Wells: show both 2-tier and 3-tier PE results (for the future app). NEWS2: SpO₂ Scale 2
@@ -32,8 +37,8 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 | # | Stage | Status |
 |---|-------|--------|
 | 0 | Setup: Git, skeleton, shared UI, validation, test runner | done |
-| 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | next |
-| 2 | ACR, A stage, KDIGO colour, KFRE | |
+| 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
+| 2 | ACR, A stage, KDIGO colour, KFRE | next: owner must confirm KFRE values first |
 | 3 | PWA (offline) + publish to GitHub Pages | |
 | 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
 

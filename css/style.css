@@ -87,7 +87,37 @@ input:focus, select:focus { outline: 3px solid var(--accent); outline-offset: 1p
   cursor: pointer;
 }
 
+.back-link { display: inline-block; padding: 8px 0; color: var(--accent); font-weight: 600; text-decoration: none; }
+
+/* Sex choice: two large side-by-side buttons (real radio buttons underneath) */
+fieldset.segmented { border: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+fieldset.segmented legend { font-weight: 600; margin-bottom: 6px; padding: 0; width: 100%; }
+.segmented input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.segmented label {
+  flex: 1;
+  min-height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 1.1rem; font-weight: 600;
+  cursor: pointer;
+}
+.segmented input:checked + label { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+.segmented input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Number box with a unit dropdown beside it */
+.input-with-unit { display: flex; gap: 8px; }
+.input-with-unit input { flex: 1 1 auto; min-width: 0; }
+.input-with-unit select { flex: 0 0 auto; width: auto; }
+
 /* ---------- Results, errors, references ---------- */
+.result-label { margin: 0; color: var(--muted); font-weight: 600; }
+.result-value { margin: 0; font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+.result-unit { font-size: 1rem; font-weight: 600; color: var(--muted); }
+.result-stage { font-size: 1.15rem; margin: 8px 0; }
+.note { font-size: 0.95rem; color: var(--muted); margin: 8px 0 0; }
+
 .card {
   background: var(--card);
   border: 1px solid var(--border);
