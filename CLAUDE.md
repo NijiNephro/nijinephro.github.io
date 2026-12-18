@@ -42,7 +42,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 |---|-------|--------|
 | 0 | Setup: Git, skeleton, shared UI, validation, test runner | done |
 | 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
-| 2 | ACR, A stage, KDIGO colour, KFRE | done; owner KFRE examples still to add (test.todo in tests/ckd-risk.test.js) |
+| 2 | ACR, A stage, KDIGO colour, KFRE | done; 3 owner KFRE examples (both calibrations) match |
 | 3 | PWA (offline) + publish to GitHub Pages | |
 | 4 | Android packaging (TWA via PWABuilder/Bubblewrap) + Play Store | |
 

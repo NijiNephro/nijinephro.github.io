@@ -62,8 +62,27 @@ test('risk goes up with more albuminuria and down with higher eGFR', () => {
   assert.ok(Calc.kfre4(60, 'female', 50, 100, 'nonNorthAmerican').fiveYear < base);
 });
 
-// The owner will supply worked examples from kidneyfailurerisk.com. Add them here.
-test.todo('owner KFRE examples (to be supplied)');
+/* Owner-supplied worked examples (2026-12-18), as reported by the online KFRE calculators at
+   physify.com.au/calculators/kfre and nephrocenter.com/en/calculators/kfre.
+   ACR in mg/g. Expected risks in %, to one decimal place. */
+const ownerKfreExamples = [
+  { age: 68, sex: 'female', egfr: 42, acrMgg: 85,
+    northAmerican: [0.9, 2.7], nonNorthAmerican: [0.6, 2.3] },
+  { age: 58, sex: 'male', egfr: 26, acrMgg: 450,
+    northAmerican: [16.2, 42.4], nonNorthAmerican: [11.2, 36.8] },
+  { age: 49, sex: 'male', egfr: 18, acrMgg: 1200,
+    northAmerican: [55.9, 92.2], nonNorthAmerican: [42.1, 88.0] }
+];
+for (const ex of ownerKfreExamples) {
+  for (const region of ['northAmerican', 'nonNorthAmerican']) {
+    const [two, five] = ex[region];
+    test(`owner KFRE example: ${ex.age} ${ex.sex}, eGFR ${ex.egfr}, ACR ${ex.acrMgg} mg/g, ${region}: ${two}% / ${five}%`, () => {
+      const r = Calc.kfre4(ex.age, ex.sex, ex.egfr, ex.acrMgg, region);
+      assert.equal(+(r.twoYear * 100).toFixed(1), two);
+      assert.equal(+(r.fiveYear * 100).toFixed(1), five);
+    });
+  }
+}
 
 /* ---------- The kidney page's combined result ---------- */
 test('KFRE is NOT given when eGFR is 60 (shown only below 60)', () => {
