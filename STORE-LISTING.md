@@ -51,7 +51,7 @@ NijiNephroCalc is not a medical device and does not diagnose, treat, cure, or pr
 
 **App category:** Medical
 **Tags:** choose the closest offered, e.g. "Medical reference", "Health"
-**Contact email:** _(owner to supply; it is shown publicly on the listing)_
+**Contact email:** nijinephrocaretherapeutics@gmail.com (shown publicly on the listing)
 **Website:** https://nijinephro.github.io
 **Privacy policy URL:** https://nijinephro.github.io/privacy.html
 

@@ -93,6 +93,10 @@ English, and commit with a clear message. Build one stage at a time and wait for
   `js/pages/*.js` wires each page's form.
 - Tests: `tests/*.test.js` use Node's built-in runner. Run `node --test` from the project
   folder. Node v26 is installed. Git is also installed.
+- Provider: **Niji NephroCare Therapeutics**, CAC-registered in Nigeria (RC 904119). Public contact:
+  nijinephrocaretherapeutics@gmail.com (on the About page and in the store listing). The About page
+  invites hospitals and organisations to ask about institutional versions. The owner plans to get a
+  D-U-N-S number and may switch the Play account to Organization.
 - App name: **NijiNephroCalc** (chosen 2026-12-18). Home-screen short name: NijiNephro.
   The local folder is still `clinical-calculators`. Owner to check the name is free on
   GitHub, Google Play and as a domain.

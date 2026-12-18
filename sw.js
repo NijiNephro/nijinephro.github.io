@@ -10,7 +10,7 @@
    When you add a new file to the app, add it to APP_FILES too. (A test checks this.)
    When you change files, bump CACHE_VERSION so old saved copies are cleared. */
 
-var CACHE_VERSION = 'v2';
+var CACHE_VERSION = 'v3';
 var CACHE_NAME = 'nijinephrocalc-' + CACHE_VERSION;
 var NETWORK_TIMEOUT_MS = 3000;
 
