@@ -50,7 +50,7 @@ val webAppFiles = listOf(
     "css/**", "js/**", "icons/**"
 )
 
-val copyWebApp by tasks.registering(Sync::class) {
+val copyWebApp = tasks.register<Sync>("copyWebApp") {
     from(rootProject.projectDir.parentFile) { include(webAppFiles) }
     into(layout.buildDirectory.dir("webapp/www"))
 }
