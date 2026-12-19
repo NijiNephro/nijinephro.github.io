@@ -126,8 +126,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - Gradle `copyWebApp` (app/build.gradle.kts `webAppFiles`) copies the website into
   `build/webapp/www` before each build. `tests/android.test.js` checks it against APP_FILES.
   `register-sw.js` skips the service worker on the appassets host.
-- AGP 8.11.1, Gradle 8.13, compileSdk/targetSdk 36, minSdk 24, Java 17. Versions not yet checked
-  against the owner's Android Studio: adjust if sync complains.
+- AGP 9.5.3, Gradle 9.9.4, compileSdk 37, targetSdk 36, minSdk 24, Java 17 source. Owner has Android Studio 2026.2 (JBR 25, SDK platform 37), installed 2026-12-19.
 - Same package and same upload key as the TWA. Owner signs in Android Studio (Generate Signed
   App Bundle). Raise versionCode for every Play upload. Launcher icons come from `tools/render-icons.js`.
 - Downside: Android updates need a new build and Play upload. The website still updates instantly.
