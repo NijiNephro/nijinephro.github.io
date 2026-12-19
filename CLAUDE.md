@@ -50,7 +50,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 - Done: `privacy.html` (About & privacy, linked in every footer via ui.js), `.nojekyll` (so
   `/.well-known/` is served), manifest `"id"`, sw CACHE_VERSION v2, `.gitignore` for keys/builds,
   `store-assets/` (4 screenshots 1080×1920 via `tools/screenshots.js`, feature graphic and Play icon
-  via `tools/make-store-graphics.ps1`), `STORE-LISTING.md`, `ANDROID-GUIDE.md`.
+  via `tools/render-icons.js`), `STORE-LISTING.md`, `ANDROID-GUIDE.md`.
 - Google policy (read from Google's help pages 2026-12-18): the store description must contain
   "not a medical device and does not diagnose, treat, cure, or prevent any medical condition";
   the Health apps declaration is required (choose Medical → Clinical Decision Support); a privacy
@@ -103,7 +103,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - Offline (PWA): `manifest.webmanifest`, `sw.js` (network first with a 3-second timeout, then
   the saved copy), and `js/register-sw.js` (only on https or localhost). Every new app file
   must be added to `APP_FILES` in sw.js (tests/offline.test.js enforces this). Bump
-  `CACHE_VERSION` on each release. Icons are made by `tools/make-icons.ps1` (System.Drawing).
+  `CACHE_VERSION` on each release. Logo (2026-12-19, from the owner's design): two blue kidneys, a calculator and a green-to-red KDIGO arc, drawn as `icons/logo.svg`. `node tools/render-icons.js` makes every icon, the Play icon and the feature graphic from it with headless Edge. No text in the icon.
 - The Claude desktop browser pane blocks service workers. To test offline, use headless Edge
   over DevTools (remote-debugging-port), loading the site and then stopping the local server.
 - **Live site: https://nijinephro.github.io**. Repo: github.com/NijiNephro/nijinephro.github.io
