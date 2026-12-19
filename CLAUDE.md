@@ -44,7 +44,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 | 1 | eGFR (CKD-EPI 2021) + G stage on kidney page | done |
 | 2 | ACR, A stage, KDIGO colour, KFRE | done; 3 owner KFRE examples (both calibrations) match |
 | 3 | PWA (offline) + publish to GitHub Pages | done 2026-12-18; live and offline verified |
-| 4 | Android packaging (TWA via PWABuilder) + Play Store | in progress: site prepared, store assets + guides written; owner does account, PWABuilder, Play Console |
+| 4 | Android packaging + Play Store | in progress: switched 2026-12-19 from PWABuilder TWA to a native WebView app in `android/` (no Chrome notice); owner installs Android Studio, signs, uses Play Console |
 
 ### Stage 4 state (2026-12-18)
 - Done: `privacy.html` (About & privacy, linked in every footer via ui.js), `.nojekyll` (so
@@ -117,6 +117,21 @@ English, and commit with a clear message. Build one stage at a time and wait for
   (`GCM_GITHUB_AUTHMODES=device git push`). The owner enters the code at github.com/login/device.
 - Git author: "NijiNephro" with a placeholder email (repo-local). The first four commits show
   "Clinical Calculators". This keeps the owner's personal name and email out of the public history.
+
+### Android app (from 2026-12-19): native WebView app in `android/`
+- Owner asked for an app without Chrome (the TWA showed "Running in Chrome" on every launch).
+- `android/`: plain Java, one `MainActivity` with a WebView. `WebViewAssetLoader` serves the packed
+  files at https://appassets.androidplatform.net/assets/www/ (never goes to the internet). No permissions.
+  External links open in the phone's browser; mailto opens the email app; Back goes back a page.
+- Gradle `copyWebApp` (app/build.gradle.kts `webAppFiles`) copies the website into
+  `build/webapp/www` before each build. `tests/android.test.js` checks it against APP_FILES.
+  `register-sw.js` skips the service worker on the appassets host.
+- AGP 8.11.1, Gradle 8.13, compileSdk/targetSdk 36, minSdk 24, Java 17. Versions not yet checked
+  against the owner's Android Studio: adjust if sync complains.
+- Same package and same upload key as the TWA. Owner signs in Android Studio (Generate Signed
+  App Bundle). Raise versionCode for every Play upload. Launcher icons come from `tools/render-icons.js`.
+- Downside: Android updates need a new build and Play upload. The website still updates instantly.
+- See ANDROID-GUIDE.md.
 
 ## Notes for later stages
 

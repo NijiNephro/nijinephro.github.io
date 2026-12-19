@@ -5,6 +5,8 @@
   'use strict';
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+  // Inside the Android app the files are already packed in the app, so offline support isn't needed.
+  if (location.hostname === 'appassets.androidplatform.net') return;
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {
       // Offline support is a bonus; the calculators still work without it.

@@ -1,6 +1,6 @@
 // render-icons.js: makes every app icon and the Play feature graphic from icons/logo.svg.
 // This is a one-off helper, not part of the website. Run it again only if the logo changes:
-//   node tools/render-icons.js            (writes icons/ and store-assets/)
+//   node tools/render-icons.js            (writes icons/, store-assets/ and the Android app icons)
 //   node tools/render-icons.js <folder>   (writes everything into <folder>, for previewing)
 // It draws with Microsoft Edge in the background (headless), so nothing needs installing.
 const fs = require('node:fs');
@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, '..');
 const PREVIEW = process.argv[2];
 const ICONS = PREVIEW || path.join(ROOT, 'icons');
 const STORE = PREVIEW || path.join(ROOT, 'store-assets');
+const ANDROID_RES = PREVIEW || path.join(ROOT, 'android', 'app', 'src', 'main', 'res');
 const EDGE = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
@@ -24,9 +25,10 @@ const logo = 'data:image/svg+xml;base64,' +
 
 // One icon: a white tile (rounded or square) with the logo drawn at `scale` of the tile.
 // Maskable icons keep the logo inside Android's safe zone (the middle 80% circle).
-function iconHtml(size, rounded, scale) {
+// transparent: no white tile (the Android app's adaptive icon supplies its own background).
+function iconHtml(size, rounded, scale, transparent) {
   return `<meta charset="utf-8"><body style="margin:0;background:transparent">
-    <div style="width:${size}px;height:${size}px;background:#fff;border-radius:${rounded ? '22%' : '0'};
+    <div style="width:${size}px;height:${size}px;background:${transparent ? 'transparent' : '#fff'};border-radius:${rounded ? '22%' : '0'};
       display:flex;align-items:center;justify-content:center;overflow:hidden">
       <img src="${logo}" style="width:${scale * 100}%;height:${scale * 100}%"></div></body>`;
 }
@@ -40,6 +42,18 @@ const icons = [
   // Google Play rounds the corners itself, so this one is a full square.
   { dir: STORE, name: 'play-icon-512.png', size: 512, rounded: false, scale: 0.9 },
 ];
+
+// Android app icons, one set per screen density (1x = mdpi ... 4x = xxxhdpi).
+//  - ic_launcher.png: a rounded white tile, for Android 7 and older.
+//  - ic_launcher_foreground.png: the logo alone on a 108 dp canvas for adaptive icons (Android 8+).
+//    Android may cut the icon to a 66 dp circle, so the logo is kept small enough to stay inside it.
+const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+for (const [name, x] of Object.entries(densities)) {
+  const dir = PREVIEW ? ANDROID_RES : path.join(ANDROID_RES, 'mipmap-' + name);
+  const suffix = PREVIEW ? '-' + name : '';
+  icons.push({ dir, name: `ic_launcher${suffix}.png`, size: 48 * x, rounded: true, scale: 1 });
+  icons.push({ dir, name: `ic_launcher_foreground${suffix}.png`, size: 108 * x, rounded: false, scale: 0.66, transparent: true });
+}
 
 const featureHtml = `<meta charset="utf-8"><body style="margin:0">
   <div style="width:1024px;height:500px;box-sizing:border-box;padding:0 64px;display:flex;align-items:center;gap:40px;
@@ -87,7 +101,7 @@ const featureHtml = `<meta charset="utf-8"><body style="margin:0">
     };
 
     for (const ic of icons) {
-      await render(iconHtml(ic.size, ic.rounded, ic.scale), ic.size, ic.size, path.join(ic.dir, ic.name));
+      await render(iconHtml(ic.size, ic.rounded, ic.scale, ic.transparent), ic.size, ic.size, path.join(ic.dir, ic.name));
     }
     await render(featureHtml, 1024, 500, path.join(STORE, 'feature-graphic-1024x500.png'));
     ws.close();
