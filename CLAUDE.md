@@ -130,7 +130,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - Same package and same upload key as the TWA. Owner signs in Android Studio (Generate Signed
   App Bundle). Raise versionCode for every Play upload. Launcher icons come from `tools/render-icons.js`.
 - Downside: Android updates need a new build and Play upload. The website still updates instantly.
-- 2026-12-19: owner tested the debug APK on a phone. All checks passed: kidney icon, no Chrome notice, calculations, Back button, external links, airplane mode, system bars. Next: owner builds the signed release .aab in Android Studio with the existing keystore.
+- 2026-12-19: owner tested the debug APK on a phone. All checks passed: kidney icon, no Chrome notice, calculations, Back button, external links, airplane mode, system bars. 2026-12-19: owner built the signed release android/app/release/app-release.aab (versionCode 1); certificate SHA-256 checked = 5F:F7:43:...:37:DD (same upload key). This is the file to upload to Play. The key lives outside the project (owner's Documents folder).
 - See ANDROID-GUIDE.md.
 
 ## Notes for later stages
