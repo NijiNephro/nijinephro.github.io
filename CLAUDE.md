@@ -59,6 +59,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
 - Package name: `io.github.nijinephro.nephrocalc` (regenerated 2026-12-18 with a new key; the earlier .twa package and its key were discarded, never uploaded). Permanent once uploaded to Play.
 - assetlinks.json is published with the upload-key fingerprint 5F:F7:43:...:37:DD. Still to add: Play app-signing SHA-256 after the first upload.
 - 2026-12-18: the owner side-loaded the test APK on an Android phone. It works, with no browser bar and working offline.
+- 2026-12-19: rebuilt in PWABuilder with the new kidney logo (icons renamed kidney-*.png to beat PWABuilder's cache), same package and same key ("Use mine"). Owner checked on phone: kidney icon, no browser bar, works offline. This zip's .aab is the one to upload. Chrome's "Running in Chrome" notice shows every launch on newer Android; that is Chrome's required disclosure and cannot be removed.
   The Play Console account is Personal, developer name NijiNephro, waiting on Google identity
   verification, then phone verification. Create app stays locked until both are done.
 - Next: the owner sends the `assetlinks.json` contents from PWABuilder and, after the first upload,
