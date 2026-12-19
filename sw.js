@@ -10,7 +10,7 @@
    When you add a new file to the app, add it to APP_FILES too. (A test checks this.)
    When you change files, bump CACHE_VERSION so old saved copies are cleared. */
 
-var CACHE_VERSION = 'v5';
+var CACHE_VERSION = 'v6';
 var CACHE_NAME = 'nijinephrocalc-' + CACHE_VERSION;
 var NETWORK_TIMEOUT_MS = 3000;
 
@@ -27,11 +27,11 @@ var APP_FILES = [
   'js/ui.js',
   'js/register-sw.js',
   'js/pages/kidney.js',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png',
-  'icons/favicon-32.png',
+  'icons/kidney-icon-192.png',
+  'icons/kidney-icon-512.png',
+  'icons/kidney-icon-maskable-512.png',
+  'icons/kidney-apple-touch-icon.png',
+  'icons/kidney-favicon-32.png',
   'icons/logo.svg'
 ];
 

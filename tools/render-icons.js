@@ -32,11 +32,11 @@ function iconHtml(size, rounded, scale) {
 }
 
 const icons = [
-  { dir: ICONS, name: 'icon-192.png', size: 192, rounded: true, scale: 1 },
-  { dir: ICONS, name: 'icon-512.png', size: 512, rounded: true, scale: 1 },
-  { dir: ICONS, name: 'icon-maskable-512.png', size: 512, rounded: false, scale: 0.78 },
-  { dir: ICONS, name: 'apple-touch-icon.png', size: 180, rounded: false, scale: 0.9 },
-  { dir: ICONS, name: 'favicon-32.png', size: 32, rounded: true, scale: 1.08 },
+  { dir: ICONS, name: 'kidney-icon-192.png', size: 192, rounded: true, scale: 1 },
+  { dir: ICONS, name: 'kidney-icon-512.png', size: 512, rounded: true, scale: 1 },
+  { dir: ICONS, name: 'kidney-icon-maskable-512.png', size: 512, rounded: false, scale: 0.78 },
+  { dir: ICONS, name: 'kidney-apple-touch-icon.png', size: 180, rounded: false, scale: 0.9 },
+  { dir: ICONS, name: 'kidney-favicon-32.png', size: 32, rounded: true, scale: 1.08 },
   // Google Play rounds the corners itself, so this one is a full square.
   { dir: STORE, name: 'play-icon-512.png', size: 512, rounded: false, scale: 0.9 },
 ];
