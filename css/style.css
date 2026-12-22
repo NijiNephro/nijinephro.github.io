@@ -174,6 +174,11 @@ fieldset.segmented legend { font-weight: 600; margin-bottom: 6px; padding: 0; wi
 .prose h2 { font-size: 1.15rem; margin: 0 0 8px; }
 .prose ul { padding-left: 20px; }
 .prose li { margin-bottom: 6px; }
+/* Company logo (home page and About page) */
+.provider { margin: 32px 0 0; text-align: center; }
+.provider p { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.company-logo { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+
 .copyright { text-align: center; color: #555; font-size: 0.9rem; margin: 16px 0 0; }
 
 [hidden] { display: none !important; }

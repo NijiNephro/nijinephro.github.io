@@ -131,6 +131,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
   App Bundle). Raise versionCode for every Play upload. Launcher icons come from `tools/render-icons.js`.
 - Downside: Android updates need a new build and Play upload. The website still updates instantly.
 - 2026-12-19: owner tested the debug APK on a phone. All checks passed: kidney icon, no Chrome notice, calculations, Back button, external links, airplane mode, system bars. 2026-12-19: owner built the signed release android/app/release/app-release.aab (versionCode 1); certificate SHA-256 checked = 5F:F7:43:...:37:DD (same upload key). This is the file to upload to Play. The key lives outside the project (owner's Documents folder).
+- 2026-12-22: added the company logo (`icons/company-logo.webp`, trimmed from `store-assets/company-logo-original.webp`) to the home and About pages; the app icon stays the kidney-and-calculator logo. The 2026-12-19 .aab predates this: owner must rebuild the signed bundle (versionCode stays 1 until something is uploaded).
 - See ANDROID-GUIDE.md.
 
 ## Notes for later stages

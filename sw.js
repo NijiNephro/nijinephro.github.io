@@ -10,7 +10,7 @@
    When you add a new file to the app, add it to APP_FILES too. (A test checks this.)
    When you change files, bump CACHE_VERSION so old saved copies are cleared. */
 
-var CACHE_VERSION = 'v7';
+var CACHE_VERSION = 'v8';
 var CACHE_NAME = 'nijinephrocalc-' + CACHE_VERSION;
 var NETWORK_TIMEOUT_MS = 3000;
 
@@ -32,7 +32,8 @@ var APP_FILES = [
   'icons/kidney-icon-maskable-512.png',
   'icons/kidney-apple-touch-icon.png',
   'icons/kidney-favicon-32.png',
-  'icons/logo.svg'
+  'icons/logo.svg',
+  'icons/company-logo.webp'
 ];
 
 // Node (tests) can read the file list; the rest only runs in the browser.
