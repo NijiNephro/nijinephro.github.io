@@ -133,6 +133,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - 2026-12-19: owner tested the debug APK on a phone. All checks passed: kidney icon, no Chrome notice, calculations, Back button, external links, airplane mode, system bars. 2026-12-19: owner built the signed release android/app/release/app-release.aab (versionCode 1); certificate SHA-256 checked = 5F:F7:43:...:37:DD (same upload key). This is the file to upload to Play. The key lives outside the project (owner's Documents folder).
 - 2026-12-22: added the company logo (`icons/company-logo.webp`, trimmed from `store-assets/company-logo-original.webp`) to the home and About pages; the app icon was changed the same day (see App icon above). The 2026-12-19 .aab predates this: owner must rebuild the signed bundle (versionCode stays 1 until something is uploaded).
 - 2026-12-22: interface redesigned from the owner's mockup (teal, navy, gold). See the Interface section. Status and navigation bars are dark teal; the web view also stays clear of the keyboard.
+- 2026-12-22: owner tested the redesigned test APK on a phone (passed) and rebuilt the signed release `app-release.aab` (versionCode 1, 11:14). Checked: same upload key 5F:F7:43:...:37:DD, new design and icon, all web files match the project. **This is the file to upload to Play**; it replaces the 2026-12-19 one.
 - See ANDROID-GUIDE.md.
 
 ### Interface (redesigned 2026-12-22 from the owner's mockup)
