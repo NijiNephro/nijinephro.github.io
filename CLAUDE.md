@@ -104,7 +104,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - Offline (PWA): `manifest.webmanifest`, `sw.js` (network first with a 3-second timeout, then
   the saved copy), and `js/register-sw.js` (only on https or localhost). Every new app file
   must be added to `APP_FILES` in sw.js (tests/offline.test.js enforces this). Bump
-  `CACHE_VERSION` on each release. Logo (2026-12-19, from the owner's design): two blue kidneys, a calculator and a green-to-red KDIGO arc, drawn as `icons/logo.svg`. `node tools/render-icons.js` makes every icon, the Play icon and the feature graphic from it with headless Edge. No text in the icon.
+  `CACHE_VERSION` on each release. App icon (owner chose sample C, 2026-12-22): the company symbol recoloured pale and gold with a calculator, on the interface teal, kept in `store-assets/app-symbol.svg` (not shipped). The company logo on Home and About keeps its own colours. `node tools/render-icons.js` makes every icon, the Play icon and the feature graphic from it with headless Edge. No text in the icon.
 - The Claude desktop browser pane blocks service workers. To test offline, use headless Edge
   over DevTools (remote-debugging-port), loading the site and then stopping the local server.
 - **Live site: https://nijinephro.github.io**. Repo: github.com/NijiNephro/nijinephro.github.io
@@ -131,7 +131,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
   App Bundle). Raise versionCode for every Play upload. Launcher icons come from `tools/render-icons.js`.
 - Downside: Android updates need a new build and Play upload. The website still updates instantly.
 - 2026-12-19: owner tested the debug APK on a phone. All checks passed: kidney icon, no Chrome notice, calculations, Back button, external links, airplane mode, system bars. 2026-12-19: owner built the signed release android/app/release/app-release.aab (versionCode 1); certificate SHA-256 checked = 5F:F7:43:...:37:DD (same upload key). This is the file to upload to Play. The key lives outside the project (owner's Documents folder).
-- 2026-12-22: added the company logo (`icons/company-logo.webp`, trimmed from `store-assets/company-logo-original.webp`) to the home and About pages; the app icon stays the kidney-and-calculator logo. The 2026-12-19 .aab predates this: owner must rebuild the signed bundle (versionCode stays 1 until something is uploaded).
+- 2026-12-22: added the company logo (`icons/company-logo.webp`, trimmed from `store-assets/company-logo-original.webp`) to the home and About pages; the app icon was changed the same day (see App icon above). The 2026-12-19 .aab predates this: owner must rebuild the signed bundle (versionCode stays 1 until something is uploaded).
 - 2026-12-22: interface redesigned from the owner's mockup (teal, navy, gold). See the Interface section. Status and navigation bars are dark teal; the web view also stays clear of the keyboard.
 - See ANDROID-GUIDE.md.
 

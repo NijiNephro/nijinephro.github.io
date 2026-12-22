@@ -1,4 +1,4 @@
-// render-icons.js: makes every app icon and the Play feature graphic from icons/logo.svg.
+// render-icons.js: makes every app icon and the Play feature graphic from store-assets/app-symbol.svg.
 // This is a one-off helper, not part of the website. Run it again only if the logo changes:
 //   node tools/render-icons.js            (writes icons/, store-assets/ and the Android app icons)
 //   node tools/render-icons.js <folder>   (writes everything into <folder>, for previewing)
@@ -20,51 +20,54 @@ const EDGE = [
 const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const logo = 'data:image/svg+xml;base64,' +
-  fs.readFileSync(path.join(ROOT, 'icons', 'logo.svg')).toString('base64');
+// The same teal as the banner on the home page (css/style.css, .hero).
+const TEAL = 'linear-gradient(135deg,#008a7a 0%,#005a5c 50%,#003b4a 100%)';
 
-// One icon: a white tile (rounded or square) with the logo drawn at `scale` of the tile.
+const logo = 'data:image/svg+xml;base64,' +
+  fs.readFileSync(path.join(ROOT, 'store-assets', 'app-symbol.svg')).toString('base64');
+
+// One icon: a teal tile (rounded or square) with the logo drawn at `scale` of the tile.
 // Maskable icons keep the logo inside Android's safe zone (the middle 80% circle).
-// transparent: no white tile (the Android app's adaptive icon supplies its own background).
+// transparent: no tile (the Android app's adaptive icon supplies its own background).
 function iconHtml(size, rounded, scale, transparent) {
   return `<meta charset="utf-8"><body style="margin:0;background:transparent">
-    <div style="width:${size}px;height:${size}px;background:${transparent ? 'transparent' : '#fff'};border-radius:${rounded ? '22%' : '0'};
+    <div style="width:${size}px;height:${size}px;background:${transparent ? 'transparent' : TEAL};border-radius:${rounded ? '22%' : '0'};
       display:flex;align-items:center;justify-content:center;overflow:hidden">
       <img src="${logo}" style="width:${scale * 100}%;height:${scale * 100}%"></div></body>`;
 }
 
 const icons = [
-  { dir: ICONS, name: 'kidney-icon-192.png', size: 192, rounded: true, scale: 1 },
-  { dir: ICONS, name: 'kidney-icon-512.png', size: 512, rounded: true, scale: 1 },
-  { dir: ICONS, name: 'kidney-icon-maskable-512.png', size: 512, rounded: false, scale: 0.78 },
+  { dir: ICONS, name: 'kidney-icon-192.png', size: 192, rounded: true, scale: 0.9 },
+  { dir: ICONS, name: 'kidney-icon-512.png', size: 512, rounded: true, scale: 0.9 },
+  { dir: ICONS, name: 'kidney-icon-maskable-512.png', size: 512, rounded: false, scale: 0.74 },
   { dir: ICONS, name: 'kidney-apple-touch-icon.png', size: 180, rounded: false, scale: 0.9 },
-  { dir: ICONS, name: 'kidney-favicon-32.png', size: 32, rounded: true, scale: 1.08 },
+  { dir: ICONS, name: 'kidney-favicon-32.png', size: 32, rounded: true, scale: 0.98 },
   // Google Play rounds the corners itself, so this one is a full square.
   { dir: STORE, name: 'play-icon-512.png', size: 512, rounded: false, scale: 0.9 },
 ];
 
 // Android app icons, one set per screen density (1x = mdpi ... 4x = xxxhdpi).
-//  - ic_launcher.png: a rounded white tile, for Android 7 and older.
+//  - ic_launcher.png: a rounded teal tile, for Android 7 and older.
 //  - ic_launcher_foreground.png: the logo alone on a 108 dp canvas for adaptive icons (Android 8+).
 //    Android may cut the icon to a 66 dp circle, so the logo is kept small enough to stay inside it.
 const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 for (const [name, x] of Object.entries(densities)) {
   const dir = PREVIEW ? ANDROID_RES : path.join(ANDROID_RES, 'mipmap-' + name);
   const suffix = PREVIEW ? '-' + name : '';
-  icons.push({ dir, name: `ic_launcher${suffix}.png`, size: 48 * x, rounded: true, scale: 1 });
-  icons.push({ dir, name: `ic_launcher_foreground${suffix}.png`, size: 108 * x, rounded: false, scale: 0.66, transparent: true });
+  icons.push({ dir, name: `ic_launcher${suffix}.png`, size: 48 * x, rounded: true, scale: 0.92 });
+  icons.push({ dir, name: `ic_launcher_foreground${suffix}.png`, size: 108 * x, rounded: false, scale: 0.56, transparent: true });
 }
 
 const featureHtml = `<meta charset="utf-8"><body style="margin:0">
   <div style="width:1024px;height:500px;box-sizing:border-box;padding:0 64px;display:flex;align-items:center;gap:40px;
-    background:linear-gradient(135deg,#ffffff 0%,#eaf3fc 100%);font-family:'Segoe UI',Arial,sans-serif;color:#0b3f86">
+    background:${TEAL};font-family:'Segoe UI',Arial,sans-serif;color:#fff">
     <img src="${logo}" style="width:340px;height:340px;flex:none">
     <div>
-      <div style="font-size:64px;font-weight:700;letter-spacing:-1px">NijiNephroCalc</div>
-      <div style="font-size:30px;margin-top:10px;color:#1a5fae">eGFR \u00b7 KDIGO CKD stage \u00b7 KFRE</div>
+      <div style="font-size:64px;font-weight:700;letter-spacing:-1px">NijiNephro<span style="color:#f3cd74">Calc</span></div>
+      <div style="font-size:30px;margin-top:10px;color:#d5fffa">eGFR \u00b7 KDIGO CKD stage \u00b7 KFRE</div>
       <div style="height:4px;width:420px;margin:22px 0 18px;border-radius:2px;
-        background:linear-gradient(90deg,#14a64a,#f4d20c,#f7941d,#e5322b)"></div>
-      <div style="font-size:24px;color:#41566e">Race-free \u00b7 Works offline \u00b7 No data collected</div>
+        background:#d9a531"></div>
+      <div style="font-size:24px;color:#fff">Race-free \u00b7 Works offline \u00b7 No data collected</div>
     </div>
   </div></body>`;
 

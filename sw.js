@@ -34,7 +34,6 @@ var APP_FILES = [
   'icons/kidney-icon-maskable-512.png',
   'icons/kidney-apple-touch-icon.png',
   'icons/kidney-favicon-32.png',
-  'icons/logo.svg',
   'icons/company-logo.webp'
 ];
 
