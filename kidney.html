@@ -4,38 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kidney: eGFR &amp; CKD risk — NijiNephroCalc</title>
-  <meta name="theme-color" content="#0b5cad">
+  <meta name="theme-color" content="#004a50">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/kidney-favicon-32.png">
   <link rel="apple-touch-icon" href="icons/kidney-apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="back-link" href="index.html">&larr; All calculators</a>
-    <h1>Kidney: eGFR &amp; CKD risk</h1>
-    <p class="tagline">CKD-EPI 2021 (race-free) with KDIGO G stage. Adults 18 and over.</p>
-  </header>
+  <!-- Screen 1: the form -->
+  <div id="form-view">
+  <header class="appbar"><div class="appbar-row">
+    <a href="index.html"><span class="icon" data-icon="back"></span>Back</a>
+    <h1>Kidney calculator</h1>
+    <a class="right" href="guides.html" aria-label="Clinical guides and references"><span class="icon" data-icon="info"></span></a>
+  </div></header>
 
   <main>
-    <form id="kidney-form" novalidate>
-      <div class="field">
-        <label for="age">Age (years)</label>
-        <input type="number" id="age" inputmode="numeric" min="18" max="120" step="1" autocomplete="off">
+    <div class="calc-head">
+      <span class="icon" data-icon="kidneys"></span>
+      <div><h2>eGFR &amp; CKD risk</h2><p>CKD-EPI 2021 · KDIGO · KFRE. Adults 18 and over.</p></div>
+    </div>
+    <div class="info"><span class="icon" data-icon="info"></span><p id="form-disclaimer"></p></div>
+
+    <form id="kidney-form" novalidate autocomplete="off">
+      <div class="step">
+        <h3 class="step-title"><b>1</b>Patient information</h3>
+        <div class="pair">
+          <div>
+            <label class="lab" for="age">Age (years)</label>
+            <input type="number" id="age" inputmode="numeric" min="18" max="120" step="1" autocomplete="off" placeholder="Age">
+          </div>
+          <fieldset class="segmented">
+            <legend class="lab">Sex</legend>
+            <div class="seg-row">
+              <input type="radio" name="sex" id="sex-female" value="female" autocomplete="off">
+              <label for="sex-female">Female</label>
+              <input type="radio" name="sex" id="sex-male" value="male" autocomplete="off">
+              <label for="sex-male">Male</label>
+            </div>
+          </fieldset>
+        </div>
       </div>
 
-      <fieldset class="field segmented">
-        <legend>Sex</legend>
-        <input type="radio" name="sex" id="sex-female" value="female">
-        <label for="sex-female">Female</label>
-        <input type="radio" name="sex" id="sex-male" value="male">
-        <label for="sex-male">Male</label>
-      </fieldset>
-
-      <div class="field">
-        <label for="creatinine">Serum creatinine</label>
+      <div class="step">
+        <h3 class="step-title"><b>2</b>Kidney function</h3>
+        <label class="lab" for="creatinine">Serum creatinine</label>
         <div class="input-with-unit">
-          <input type="number" id="creatinine" inputmode="decimal" step="any" autocomplete="off">
+          <input type="number" id="creatinine" inputmode="decimal" step="any" autocomplete="off" placeholder="Enter value">
           <select id="creatinine-unit" aria-label="Creatinine unit">
             <option value="umol" selected>µmol/L</option>
             <option value="mgdl">mg/dL</option>
@@ -43,13 +58,11 @@
         </div>
       </div>
 
-      <h2 class="section-title">CKD risk <span class="optional">(optional)</span></h2>
-      <p class="hint">Add urine ACR for the KDIGO A stage and risk colour. If eGFR is below 60, the kidney failure risk (KFRE) is also shown.</p>
-
-      <div class="field">
-        <label for="acr">Urine albumin:creatinine ratio (ACR)</label>
+      <div class="step">
+        <h3 class="step-title"><b>3</b><span>Albuminuria <span class="optional">(optional)</span></span></h3>
+        <label class="lab" for="acr">Urine albumin:creatinine ratio (ACR)</label>
         <div class="input-with-unit">
-          <input type="number" id="acr" inputmode="decimal" step="any" autocomplete="off">
+          <input type="number" id="acr" inputmode="decimal" step="any" autocomplete="off" placeholder="Enter value">
           <select id="acr-unit" aria-label="ACR unit">
             <option value="mgmmol" selected>mg/mmol</option>
             <option value="mgg">mg/g</option>
@@ -57,48 +70,78 @@
         </div>
       </div>
 
-      <fieldset class="field segmented">
-        <legend>KFRE calibration</legend>
-        <input type="radio" name="region" id="region-non-na" value="nonNorthAmerican" checked>
-        <label for="region-non-na">Outside North America</label>
-        <input type="radio" name="region" id="region-na" value="northAmerican">
-        <label for="region-na">North America</label>
-      </fieldset>
+      <div class="step">
+        <h3 class="step-title"><b>4</b>KFRE calibration</h3>
+        <label class="lab" for="region">Region</label>
+        <select id="region">
+          <option value="nonNorthAmerican" selected>Outside North America</option>
+          <option value="northAmerican">North America</option>
+        </select>
+      </div>
 
-      <button type="submit" class="button">Calculate</button>
+      <div id="errors" class="errors" role="alert" hidden></div>
+      <button type="submit" class="button"><span class="icon" data-icon="calculator"></span>Calculate</button>
     </form>
+  </main>
+  </div>
 
-    <div id="errors" class="errors" role="alert" hidden></div>
+  <!-- Screen 2: the results -->
+  <div id="results-view" hidden>
+  <header class="appbar"><div class="appbar-row">
+    <button type="button" id="results-back"><span class="icon" data-icon="back"></span>Back</button>
+    <h1 id="results-title" tabindex="-1">Results</h1>
+    <span></span>
+  </div></header>
 
-    <section id="result" class="card result" aria-live="polite" hidden>
-      <p class="result-label">eGFR</p>
-      <p class="result-value"><span id="egfr-value"></span> <span class="result-unit">mL/min/1.73 m²</span></p>
-      <p class="result-stage">KDIGO stage <strong id="g-stage"></strong> — <span id="g-description"></span></p>
-      <p class="note">Assumes stable kidney function. Not valid in acute kidney injury, when creatinine is changing.</p>
+  <main>
+    <section id="result" class="card summary" aria-label="Summary">
+      <div><p class="small-label">eGFR</p><p class="big" id="egfr-value"></p><p class="small-label">mL/min/1.73 m²</p></div>
+      <div><p class="small-label">GFR stage</p><p class="mid" id="g-stage"></p></div>
+      <div><p class="small-label">Albuminuria</p><p class="mid" id="a-stage"></p></div>
     </section>
 
-    <section id="risk" class="card result" aria-live="polite" hidden>
-      <p class="result-stage">Albuminuria <strong id="a-stage"></strong> — <span id="a-description"></span></p>
-      <div id="risk-band" class="risk-band">
-        <span class="risk-band-stage"><span id="risk-g"></span> <span id="risk-a"></span></span>
-        <span id="risk-label"></span>
-      </div>
-
-      <div id="kfre" hidden>
-        <h2 class="section-title">Kidney failure risk (KFRE, 4-variable)</h2>
-        <div class="kfre-grid">
-          <div><p class="result-label">2-year</p><p class="kfre-value" id="kfre-2"></p></div>
-          <div><p class="result-label">5-year</p><p class="kfre-value" id="kfre-5"></p></div>
-        </div>
-        <p class="note">Calibration: <span id="kfre-region"></span>. Risk of needing dialysis or a transplant.</p>
-        <p id="referral" class="referral" hidden>5-year kidney failure risk is above 5%. Consider referral to nephrology.</p>
-        <p class="note warn">KFRE is not for patients with acute kidney injury, on dialysis, or with a kidney transplant. Validation in sub-Saharan African populations is limited.</p>
-      </div>
-      <p id="kfre-not-shown" class="note" hidden>KFRE is shown only when eGFR is below 60.</p>
+    <section id="risk" class="card">
+      <h2 class="card-title"><span class="icon" data-icon="grid"></span>KDIGO risk category</h2>
+      <div id="risk-band" class="risk-band"><strong id="risk-label"></strong><span id="risk-extra"></span></div>
     </section>
+
+    <section id="kfre" class="card">
+      <h2 class="card-title"><span class="icon" data-icon="chart"></span>Kidney failure risk (KFRE)</h2>
+      <div class="kfre-grid">
+        <div><p class="small-label">2-year</p><p class="kfre-value" id="kfre-2"></p></div>
+        <div><p class="small-label">5-year</p><p class="kfre-value" id="kfre-5"></p></div>
+      </div>
+      <p class="note">Risk of needing dialysis or a transplant. 4-variable equation. Calibration: <span id="kfre-region"></span>.</p>
+      <p class="note">KFRE is not for patients with acute kidney injury, on dialysis, or with a kidney transplant. Validation in sub-Saharan African populations is limited.</p>
+    </section>
+    <p id="kfre-not-shown" class="note" hidden>KFRE is shown only when eGFR is below 60.</p>
+
+    <section id="referral" class="card next">
+      <h2 class="card-title"><span class="icon" data-icon="clipboard"></span>Next step</h2>
+      <p>5-year kidney failure risk is above 5%. Consider referral to nephrology.</p>
+    </section>
+
+    <section class="card interpret">
+      <h2 class="card-title"><span class="icon" data-icon="info"></span>Interpretation</h2>
+      <p id="interpret-g"></p>
+      <p id="interpret-a"></p>
+      <p>Assumes stable kidney function. Not valid in acute kidney injury, when creatinine is changing.</p>
+    </section>
+
+    <details class="card" id="map-card">
+      <summary>Show on the KDIGO risk map</summary>
+      <div id="map"></div>
+    </details>
+
+    <div class="button-row">
+      <button type="button" class="button secondary" id="copy"><span class="icon" data-icon="copy"></span>Copy result</button>
+      <button type="button" class="button" id="new-patient">New patient</button>
+    </div>
+    <p id="copy-status" class="status" role="status"></p>
   </main>
 
   <footer class="site-footer" id="footer"></footer>
+  </div>
 
   <script src="js/formulas.js"></script>
   <script src="js/calculators.js"></script>

@@ -47,7 +47,7 @@ NijiNephroCalc is not a medical device and does not diagnose, treat, cure, or pr
 |---|---|
 | App icon (512 × 512) | `play-icon-512.png` |
 | Feature graphic (1024 × 500) | `feature-graphic-1024x500.png` |
-| Phone screenshots (2–8) | `screenshot-1-home.png` … `screenshot-4-kfre.png` (1080 × 1920) |
+| Phone screenshots (2–8) | `screenshot-1-home.png` … `screenshot-4-kdigo-map.png` (1080 × 1920) |
 
 **App category:** Medical
 **Tags:** choose the closest offered, e.g. "Medical reference", "Health"

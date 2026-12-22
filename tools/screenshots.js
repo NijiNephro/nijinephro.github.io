@@ -53,11 +53,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await shot('screenshot-2-inputs.png');
 
   await run(fill); await sleep(800);
-  await scrollTo('#result', 12);
-  await shot('screenshot-3-egfr-stage.png');
+  await shot('screenshot-3-results.png');
 
-  await scrollTo('#kfre', 12);
-  await shot('screenshot-4-kfre.png');
+  await run("document.getElementById('map-card').open = true; 0");
+  await scrollTo('#map-card', 68); // 68 = height of the teal bar plus a small gap
+  await shot('screenshot-4-kdigo-map.png');
 
   ws.close();
 })();

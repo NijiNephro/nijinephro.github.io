@@ -49,19 +49,20 @@ public class MainActivity extends ComponentActivity {
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(getColor(R.color.page_background));
+        root.setBackgroundColor(getColor(R.color.brand_dark));  // shows behind the status and navigation bars
         webView = new WebView(this);
         webView.setBackgroundColor(getColor(R.color.page_background));
         root.addView(webView);
         setContentView(root);
 
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), root);
-        bars.setAppearanceLightStatusBars(true);      // dark icons on the light page
-        bars.setAppearanceLightNavigationBars(true);
+        bars.setAppearanceLightStatusBars(false);     // white icons on the dark teal bars
+        bars.setAppearanceLightNavigationBars(false);
 
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             Insets safe = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                            | WindowInsetsCompat.Type.ime());   // and clear of the keyboard
             view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
             return WindowInsetsCompat.CONSUMED;
         });

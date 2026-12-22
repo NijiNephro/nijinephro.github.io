@@ -46,7 +46,7 @@ dependencies {
 
 // The website files the app needs. tests/android.test.js checks this list against sw.js.
 val webAppFiles = listOf(
-    "index.html", "kidney.html", "privacy.html", "manifest.webmanifest",
+    "index.html", "kidney.html", "guides.html", "privacy.html", "manifest.webmanifest",
     "css/**", "js/**", "icons/**"
 )
 

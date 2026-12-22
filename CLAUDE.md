@@ -132,7 +132,13 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - Downside: Android updates need a new build and Play upload. The website still updates instantly.
 - 2026-12-19: owner tested the debug APK on a phone. All checks passed: kidney icon, no Chrome notice, calculations, Back button, external links, airplane mode, system bars. 2026-12-19: owner built the signed release android/app/release/app-release.aab (versionCode 1); certificate SHA-256 checked = 5F:F7:43:...:37:DD (same upload key). This is the file to upload to Play. The key lives outside the project (owner's Documents folder).
 - 2026-12-22: added the company logo (`icons/company-logo.webp`, trimmed from `store-assets/company-logo-original.webp`) to the home and About pages; the app icon stays the kidney-and-calculator logo. The 2026-12-19 .aab predates this: owner must rebuild the signed bundle (versionCode stays 1 until something is uploaded).
+- 2026-12-22: interface redesigned from the owner's mockup (teal, navy, gold). See the Interface section. Status and navigation bars are dark teal; the web view also stays clear of the keyboard.
 - See ANDROID-GUIDE.md.
+
+### Interface (redesigned 2026-12-22 from the owner's mockup)
+- Home (hero, cards), `kidney.html` (form and results are two screens on one page, `#results` in the address so Back works), `guides.html` (tables built from `formulas.js`), `privacy.html`. Bottom navigation, icons and the KDIGO map are in `js/ui.js`.
+- Left out of the mockup on purpose: settings gear (nothing to set), a preselected sex, KFRE at eGFR 60 or above, and the "Next steps" advice (repeat testing in 6-12 months etc.). Clinical advice needs a source confirmed by the owner first. "Other clinical tools" shows as Coming soon.
+- Any input change or New patient discards the old result. Copy result holds no patient details.
 
 ## Notes for later stages
 

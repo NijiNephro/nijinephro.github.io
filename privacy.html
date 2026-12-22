@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About &amp; privacy — NijiNephroCalc</title>
-  <meta name="theme-color" content="#0b5cad">
+  <meta name="theme-color" content="#004a50">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/kidney-favicon-32.png">
   <link rel="apple-touch-icon" href="icons/kidney-apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="back-link" href="index.html">&larr; All calculators</a>
+<body class="has-nav">
+  <header class="appbar"><div class="appbar-row">
+    <a href="index.html"><span class="icon" data-icon="back"></span>Back</a>
     <h1>About &amp; privacy</h1>
-    <p class="tagline">NijiNephroCalc · Privacy policy effective 18 December 2026</p>
-  </header>
+    <span></span>
+  </div></header>
 
   <main class="prose">
+    <p class="tagline">NijiNephroCalc · Privacy policy effective 22 December 2026</p>
     <section class="card">
       <h2>What this app is</h2>
       <p>NijiNephroCalc is a free set of bedside calculators for healthcare professionals:
@@ -40,6 +41,7 @@
       <p><strong>We do not collect, store or share any personal or health data.</strong></p>
       <ul>
         <li>All calculations run on your own device. Values you type are not saved and are never sent anywhere.</li>
+        <li>If you tap "Copy result", the result text is placed on your device's clipboard so you can paste it yourself. The app does not keep a copy.</li>
         <li>There are no accounts, no sign-in, no advertising, no analytics and no tracking.</li>
         <li>The app does not use cookies and does not request any device permissions (such as location, camera or contacts).</li>
         <li>To work offline, your device saves a copy of the app's own files (pages, styles, scripts and icons). This copy contains no information you typed.</li>
@@ -65,6 +67,6 @@
 
   <script src="js/ui.js"></script>
   <script src="js/register-sw.js"></script>
-  <script>UI.renderFooter(document.getElementById('footer'));</script>
+  <script>UI.renderNav('about'); UI.renderFooter(document.getElementById('footer'));</script>
 </body>
 </html>

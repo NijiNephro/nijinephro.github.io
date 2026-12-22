@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Same as the website: page background and the white icon tile -->
-    <color name="page_background">#F6F7F9</color>
+    <color name="page_background">#F5F9FA</color>
+    <color name="brand_dark">#004A50</color>
     <color name="icon_background">#FFFFFF</color>
 </resources>

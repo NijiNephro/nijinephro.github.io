@@ -4,30 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NijiNephroCalc</title>
-  <meta name="theme-color" content="#0b5cad">
+  <meta name="theme-color" content="#004a50">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/kidney-favicon-32.png">
   <link rel="apple-touch-icon" href="icons/kidney-apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <h1>NijiNephroCalc</h1>
-    <p class="tagline">Bedside tools for doctors. Works offline. No patient data leaves your phone.</p>
+<body class="has-nav">
+  <header>
+    <div class="brand">
+      <img class="home-logo" src="icons/company-logo.webp" width="960" height="352" alt="Niji NephroCare Therapeutics: Better kidney care, connected.">
+    </div>
+    <div class="hero">
+      <svg class="hero-wave" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H400V6C330 -4 270 30 180 26C100 22 60 4 0 14Z" fill="#fff"/>
+        <path d="M0 14C60 4 100 22 180 26C270 30 330 -4 400 6" fill="none" stroke="#d9a531" stroke-width="2"/>
+      </svg>
+      <!-- Kidney line drawing (decoration only) -->
+      <svg class="hero-art" viewBox="40 90 432 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="hk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0e4" stop-opacity=".75"/><stop offset="1" stop-color="#0a6f7a" stop-opacity=".35"/></linearGradient>
+          <g id="half">
+            <path d="M300 268C356 274 380 330 382 520" fill="none" stroke="#f3cd74" stroke-width="16" stroke-linecap="round"/>
+            <path d="M262 96 C194 90 148 160 146 250 C144 342 186 416 258 416 C312 416 342 384 338 346 C335 316 302 298 300 264 C298 230 332 212 336 178 C342 128 312 98 262 96 Z" fill="url(#hk)" stroke="#a5f5ec" stroke-width="7"/>
+            <g fill="none" stroke="#d5fffa" stroke-width="7" stroke-linecap="round" stroke-opacity=".85">
+              <path d="M298 262H250C236 232 224 200 214 170M250 262C240 296 230 326 222 356M250 262H186M236 226L192 206M240 300L196 318"/>
+            </g>
+          </g>
+        </defs>
+        <use href="#half" transform="translate(-62 34) scale(.76)"/>
+        <use href="#half" transform="translate(574 34) scale(-.76 .76)"/>
+      </svg>
+      <div class="hero-in">
+        <h1>NijiNephro<span>Calc</span></h1>
+        <p class="hero-tag">Clinical tools, simplified.</p>
+        <p class="hero-text">Evidence-based kidney assessment tools at your fingertips.</p>
+        <ul class="hero-points">
+          <li><span class="icon" data-icon="shield"></span>Works offline</li>
+          <li><span class="icon" data-icon="lock"></span>Private by design</li>
+        </ul>
+      </div>
+    </div>
   </header>
 
   <main>
-    <nav class="menu" aria-label="Calculators">
-      <!-- Each calculator gets one big button here. -->
+    <h2 class="page-title">Clinical calculators</h2>
+    <div class="menu">
       <a class="menu-item" href="kidney.html">
-        <span class="menu-title">Kidney: eGFR &amp; CKD risk</span>
-        <span class="menu-sub">CKD-EPI 2021 · KDIGO G/A stage &amp; risk colour · KFRE</span>
+        <span class="icon menu-badge" data-icon="kidneys"></span>
+        <span><span class="menu-title">Kidney: eGFR &amp; CKD risk</span>
+        <span class="menu-sub">CKD-EPI 2021 · KDIGO staging · KFRE</span></span>
+        <span class="icon" data-icon="next"></span>
       </a>
-    </nav>
-
-    <div class="provider">
-      <p>Provided by</p>
-      <img class="company-logo" src="icons/company-logo.webp" width="960" height="352" alt="Niji NephroCare Therapeutics: Better kidney care, connected.">
+      <a class="menu-item tone-gold" href="guides.html">
+        <span class="icon menu-badge" data-icon="book"></span>
+        <span><span class="menu-title">Clinical guides</span>
+        <span class="menu-sub">KDIGO stages, risk map and references</span></span>
+        <span class="icon" data-icon="next"></span>
+      </a>
+      <div class="menu-item tone-soon">
+        <span class="icon menu-badge" data-icon="calculator"></span>
+        <span><span class="menu-title">Other clinical tools</span>
+        <span class="menu-sub">Coming soon</span></span>
+      </div>
+      <a class="menu-item tone-soft" href="privacy.html">
+        <span class="icon menu-badge" data-icon="shield"></span>
+        <span><span class="menu-title">Our commitment</span>
+        <span class="menu-sub">Works offline. The values you type are never saved or sent.</span></span>
+        <span class="icon" data-icon="next"></span>
+      </a>
     </div>
   </main>
 
@@ -35,6 +80,6 @@
 
   <script src="js/ui.js"></script>
   <script src="js/register-sw.js"></script>
-  <script>UI.renderFooter(document.getElementById('footer'));</script>
+  <script>UI.renderNav('home'); UI.renderFooter(document.getElementById('footer'));</script>
 </body>
 </html>
