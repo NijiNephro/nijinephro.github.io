@@ -104,7 +104,7 @@ English, and commit with a clear message. Build one stage at a time and wait for
 - Offline (PWA): `manifest.webmanifest`, `sw.js` (network first with a 3-second timeout, then
   the saved copy), and `js/register-sw.js` (only on https or localhost). Every new app file
   must be added to `APP_FILES` in sw.js (tests/offline.test.js enforces this). Bump
-  `CACHE_VERSION` on each release. App icon (owner chose sample C, 2026-12-22): the company symbol recoloured pale and gold with a calculator, on the interface teal, kept in `store-assets/app-symbol.svg` (not shipped). The company logo on Home and About keeps its own colours. `node tools/render-icons.js` makes every icon, the Play icon and the feature graphic from it with headless Edge. No text in the icon.
+  `CACHE_VERSION` on each release. App icon (owner chose option B, 2026-12-25, replacing the teal one): the company symbol in its own colours with a calculator, on white, kept in `store-assets/app-symbol.svg` (not shipped). The company logo on Home and About keeps its own colours. `node tools/render-icons.js` makes every icon, the Play icon and the feature graphic from it with headless Edge. No text in the icon.
 - The Claude desktop browser pane blocks service workers. To test offline, use headless Edge
   over DevTools (remote-debugging-port), loading the site and then stopping the local server.
 - **Live site: https://nijinephro.github.io**. Repo: github.com/NijiNephro/nijinephro.github.io

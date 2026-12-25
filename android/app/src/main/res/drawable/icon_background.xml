@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The teal behind the app icon: same colours as the banner on the home page. -->
+<!-- The white behind the app icon. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="315" android:startColor="#008A7A" android:centerColor="#005A5C" android:endColor="#003B4A" />
+    <solid android:color="#FFFFFF" />
 </shape>

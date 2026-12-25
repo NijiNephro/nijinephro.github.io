@@ -20,18 +20,18 @@ const EDGE = [
 const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// The same teal as the banner on the home page (css/style.css, .hero).
+// The store banner keeps the same teal as the home page (css/style.css, .hero), with the logo on a white tile.
 const TEAL = 'linear-gradient(135deg,#008a7a 0%,#005a5c 50%,#003b4a 100%)';
 
 const logo = 'data:image/svg+xml;base64,' +
   fs.readFileSync(path.join(ROOT, 'store-assets', 'app-symbol.svg')).toString('base64');
 
-// One icon: a teal tile (rounded or square) with the logo drawn at `scale` of the tile.
+// One icon: a white tile (rounded or square) with the logo drawn at `scale` of the tile.
 // Maskable icons keep the logo inside Android's safe zone (the middle 80% circle).
 // transparent: no tile (the Android app's adaptive icon supplies its own background).
 function iconHtml(size, rounded, scale, transparent) {
   return `<meta charset="utf-8"><body style="margin:0;background:transparent">
-    <div style="width:${size}px;height:${size}px;background:${transparent ? 'transparent' : TEAL};border-radius:${rounded ? '22%' : '0'};
+    <div style="width:${size}px;height:${size}px;background:${transparent ? 'transparent' : '#fff'};border-radius:${rounded ? '22%' : '0'};
       display:flex;align-items:center;justify-content:center;overflow:hidden">
       <img src="${logo}" style="width:${scale * 100}%;height:${scale * 100}%"></div></body>`;
 }
@@ -47,7 +47,7 @@ const icons = [
 ];
 
 // Android app icons, one set per screen density (1x = mdpi ... 4x = xxxhdpi).
-//  - ic_launcher.png: a rounded teal tile, for Android 7 and older.
+//  - ic_launcher.png: a rounded white tile, for Android 7 and older.
 //  - ic_launcher_foreground.png: the logo alone on a 108 dp canvas for adaptive icons (Android 8+).
 //    Android may cut the icon to a 66 dp circle, so the logo is kept small enough to stay inside it.
 const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
@@ -61,7 +61,8 @@ for (const [name, x] of Object.entries(densities)) {
 const featureHtml = `<meta charset="utf-8"><body style="margin:0">
   <div style="width:1024px;height:500px;box-sizing:border-box;padding:0 64px;display:flex;align-items:center;gap:40px;
     background:${TEAL};font-family:'Segoe UI',Arial,sans-serif;color:#fff">
-    <img src="${logo}" style="width:340px;height:340px;flex:none">
+    <div style="width:340px;height:340px;flex:none;background:#fff;border-radius:22%;display:flex;align-items:center;justify-content:center">
+      <img src="${logo}" style="width:90%;height:90%"></div>
     <div>
       <div style="font-size:64px;font-weight:700;letter-spacing:-1px">NijiNephro<span style="color:#f3cd74">Calc</span></div>
       <div style="font-size:30px;margin-top:10px;color:#d5fffa">eGFR \u00b7 KDIGO CKD stage \u00b7 KFRE</div>
