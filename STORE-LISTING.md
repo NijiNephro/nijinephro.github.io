@@ -19,7 +19,7 @@ WHAT IT CALCULATES
 • Albuminuria: KDIGO A stage (A1–A3) from urine albumin:creatinine ratio (ACR)
 • KDIGO risk category: the green / yellow / orange / red "heat map" for G and A stage together
 • Kidney Failure Risk Equation (KFRE, 4-variable, Tangri): 2- and 5-year risk of kidney failure, shown when eGFR is below 60, with North American and non-North American calibration
-• A referral prompt when the 5-year risk is above 5%
+• A referral prompt when the 5-year risk is 3% or more
 
 BUILT FOR THE BEDSIDE
 • SI units by default (creatinine µmol/L, ACR mg/mmol), with mg/dL and mg/g options

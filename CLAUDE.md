@@ -14,7 +14,7 @@ The owner is a doctor and a beginner at programming. Explain every step in plain
      and 4-variable KFRE (Tangri), giving 2- and 5-year risk, shown ONLY when eGFR < 60
      - North American vs non-North American calibration toggle, default non-North American
      - ACR mg/mmol → mg/g internally: × 8.84
-     - Referral prompt if 5-year risk > 5%
+     - Referral prompt if 5-year risk is 3% or more (KDIGO 2024 PP 2.2.1 gives 3%-5%; owner chose 3% on 2026-12-25, was > 5%)
      - Note: KFRE is not for AKI, dialysis or transplant patients; validation in
        sub-Saharan African populations is limited
 - **Deferred (not started):** Cockcroft-Gault CrCl, CURB-65, NEWS2. Ask the owner before starting these.

@@ -117,7 +117,8 @@
   FORMULAS.kfre4 = {
     references: [
       'Tangri N, et al. A predictive model for progression of chronic kidney disease to kidney failure. JAMA. 2011;305:1553-1559.',
-      'Tangri N, et al. Multinational assessment of accuracy of equations for predicting risk of kidney failure: a meta-analysis. JAMA. 2016;315:164-174.'
+      'Tangri N, et al. Multinational assessment of accuracy of equations for predicting risk of kidney failure: a meta-analysis. JAMA. 2016;315:164-174.',
+      FORMULAS.kdigoAStages.reference // referral threshold
     ],
     coefficients: { ageDiv10: -0.2201, male: 0.2467, egfrDiv5: -0.5567, lnAcrMgg: 0.4510 },
     means:        { ageDiv10: 7.036,   male: 0.5642, egfrDiv5: 7.222,   lnAcrMgg: 5.137 },
@@ -128,8 +129,11 @@
     // The two rules below are the owner's specification for this app, not values from the papers.
     // KFRE is shown only when eGFR (the rounded number on screen) is below this:
     showBelowEgfr: 60,
-    // A referral prompt is shown when the 5-year risk is above this (0.05 = 5%):
-    referralFiveYearAbove: 0.05
+    // A referral prompt is shown when the 5-year risk is this or more (0.03 = 3%).
+    // Source: KDIGO 2024 CKD guideline, practice point 2.2.1: a 5-year risk of 3%-5% can be used to
+    // decide on nephrology referral, in addition to eGFR, urine ACR and other clinical considerations.
+    // The owner chose 3% or more on 2026-12-25 (it was above 5%), the same as Niji KidneyRisk.
+    referralFiveYearFrom: 0.03
   };
 
   /* ------------------------------------------------------------------

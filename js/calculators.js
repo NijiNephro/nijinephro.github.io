@@ -130,7 +130,7 @@
         region: region,
         twoYear: risk.twoYear,
         fiveYear: risk.fiveYear,
-        refer: risk.fiveYear > k.referralFiveYearAbove
+        refer: risk.fiveYear >= k.referralFiveYearFrom
       };
     }
 

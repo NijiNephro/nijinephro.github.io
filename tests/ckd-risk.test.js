@@ -100,13 +100,18 @@ test('KFRE IS given when eGFR is 59, with the KFRE references added', () => {
   assert.ok(r.references.some((ref) => /Tangri/.test(ref)));
 });
 
-test('referral prompt appears when 5-year risk is above 5% and not when it is below', () => {
+test('referral prompt appears when 5-year risk is 3% or more and not when it is below', () => {
   const high = Calc.kidneyRisk({ egfr: 30, gStage: 'G3b' }, 60, 'male', 30, 'mgmmol', 'nonNorthAmerican');
   assert.ok(high.kfre.fiveYear > 0.05);
   assert.equal(high.kfre.refer, true);
 
+  // Between 3% and 5%: prompted since the owner's decision of 2026-12-25.
+  const between = Calc.kidneyRisk({ egfr: 40, gStage: 'G3b' }, 60, 'male', 10, 'mgmmol', 'nonNorthAmerican');
+  assert.ok(between.kfre.fiveYear >= 0.03 && between.kfre.fiveYear < 0.05, `was ${between.kfre.fiveYear}`);
+  assert.equal(between.kfre.refer, true);
+
   const low = Calc.kidneyRisk({ egfr: 55, gStage: 'G3a' }, 80, 'female', 1, 'mgmmol', 'nonNorthAmerican');
-  assert.ok(low.kfre.fiveYear < 0.05);
+  assert.ok(low.kfre.fiveYear < 0.03);
   assert.equal(low.kfre.refer, false);
 });
 
